@@ -14,7 +14,7 @@
 // The signature is a textbook Winternitz scheme from SHA-256 alone (src/wots.mjs): it is NOT a standardised scheme, and one key signs one file.
 import { canon, sha } from './hash.mjs';
 import * as W from './wots.mjs';
-import { newRepo, checkpoint, verifyRepo, latest, visible, stateHash } from './learned-checkpoint.mjs';
+import { newRepo, checkpoint, verifyRepo, latest, visible } from './learned-checkpoint.mjs';
 import { validate } from './contracts.mjs';
 
 export const V = 'continuity-bundle/1', ENV = 'continuity-envelope/1', SCHEME = 'wots-sha256-w16';
@@ -85,5 +85,4 @@ export function head(b) {
   return at.ok ? { ok: true, version: at.version, rows: visible(at.state).map((r) => ({ key: r.key, value: r.value })) } : { ok: false, version: null, rows: [] };
 }
 
-export { stateHash };
 export default { V, ENV, SCHEME, SECTIONS, CHECKS, assemble, lint, seal, body, open, again, head };

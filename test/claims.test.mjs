@@ -80,6 +80,19 @@ test('K3 waits for its dated re-run, then fails when any one part of it fails', 
   assert.equal(only('K3', run((s) => { s.k3.models[2].answered = 21; s.k3.receipts = 68; })).pass, false, '21 of 24 is under 90%');
 });
 
+test('the bars are inclusive at the edge: 90% answered, 80% carried, 40% plain, and one degradation is enough', () => {
+  const k3 = (answered, n = 30) => (s) => { for (const m of s.k3.models) { m.n = n; m.answered = answered; } s.k3.receipts = answered * 3; };
+  assert.equal(only('K3', run(k3(27))).pass, true, '27 of 30 is exactly 90%');
+  assert.equal(only('K3', run(k3(26))).pass, false);
+  const fl = (carried, plain, n = 5) => (s) => { for (const x of s.k4.drills) x.flight = { carried, plain, n, ms: 120 }; };
+  assert.equal(only('K4', run(fl(4, 2))).pass, true, '16 of 20 is exactly 80% and 8 of 20 exactly 40%');
+  assert.equal(only('K4', run(fl(3, 2))).pass, false, '12 of 20 is 60%');
+  assert.equal(only('K4', run(fl(4, 3))).pass, false, '12 of 20 plain is 60%');
+  assert.equal(only('K4', run((s) => { fl(4, 2)(s); s.k4.drills[0].flight.plain = 3; })).pass, false, '9 of 20 is over 40%');
+  assert.equal(only('K4', run(fl(0, 0, 0))).pass, false, 'no in-flight request at all rules nothing');
+  assert.equal(only('K4', run((s) => { for (const x of s.k4.drills) { x.controls.plainTasksWorse = []; x.controls.plainContractsWorse = []; } s.k4.drills[2].controls.plainContractsWorse = [{ task: 'T06', contract: 'K-FLAG' }]; })).pass, true, 'one degradation to find is enough');
+});
+
 test('K4 waits for the local stage, then fails when any one part of it fails', () => {
   assert.equal(only('K4', run((s) => { s.k4.sovereign.to = null; s.k4.sovereign.flight = null; })).pass, null);
   assert.equal(only('K4', run((s) => { s.k4.drills.pop(); })).pass, null);

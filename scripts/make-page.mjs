@@ -27,6 +27,8 @@ const nsOf = (spec, from) => {
 export function rewrite(line, from) {
   let m = line.match(/^import\s+\{([^}]*)\}\s+from\s+'([^']+)';\s*$/);
   if (m) return `const { ${m[1].split(',').map((s) => s.trim()).filter(Boolean).map((s) => s.replace(/^(\w+)\s+as\s+(\w+)$/, '$1: $2')).join(', ')} } = ${nsOf(m[2], from)};`;
+  m = line.match(/^import\s+\*\s+as\s+(\w+)\s+from\s+'([^']+)';\s*$/);
+  if (m) return `const ${m[1]} = ${nsOf(m[2], from)};`;
   m = line.match(/^import\s+(\w+)\s+from\s+'([^']+)';\s*$/);
   // a kernel imported under its own scope name needs no line: the scope above is already in reach under that name
   if (m) return m[1] === nsOf(m[2], from) ? `// ${m[1]}: the scope above, under the same name` : `const ${m[1]} = ${nsOf(m[2], from)};`;

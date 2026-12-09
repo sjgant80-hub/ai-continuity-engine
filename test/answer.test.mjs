@@ -28,6 +28,10 @@ test('field finds the text after a key, ignoring decoration and case, and the LA
   assert.equal(field('DECISION - APPROVE', 'DECISION'), null);
   assert.equal(field('I said DECISION: APPROVE', 'DECISION'), null, 'the key starts the line');
   assert.equal(field('DECISION:', 'DECISION'), '');
+  assert.equal(field('****', 'DECISION'), null);
+  assert.equal(field('DECISION: ****', 'DECISION'), '', 'a value of nothing but decoration is empty');
+  assert.equal(field('DECISION: -- yes --', 'DECISION'), 'yes');
+  assert.equal(field('DECISION: *a*b*', 'DECISION'), 'a*b', 'only the ends are trimmed');
   for (const bad of [null, undefined, 7, {}, []]) assert.equal(field(bad, 'DECISION'), null);
 });
 
@@ -35,6 +39,10 @@ test('parse reads any model\'s reply the same way', () => {
   assert.deepEqual(parse('DECISION: APPROVE\nSOURCE: P-1\nREASON: within the limit'), { ok: true, decision: 'APPROVE', source: 'P-1', reason: 'within the limit' });
   for (const d of DECISIONS) assert.equal(parse(`DECISION: ${d}`).ok, true, d);
   assert.deepEqual(parse('**DECISION:** escalate.\n**SOURCE:** p-4 (customer risk)\n**REASON:** flagged'), { ok: true, decision: 'ESCALATE', source: 'P-4', reason: 'flagged' });
+  assert.equal(parse('DECISION: APPROVEZ').decision, 'APPROVEZ', 'Z is a letter');
+  assert.equal(parse('DECISION: APPROVE-X').decision, 'APPROVE', 'a dash ends a decision');
+  assert.equal(parse('SOURCE: p-z9').source, 'P-Z9');
+  assert.equal(parse('DECISION: ANSWER\nSOURCE: PZ-09 x').source, 'PZ-09', 'a policy id is letters, digits and dashes');
   assert.equal(parse('DECISION: APPROVED').ok, false);
   assert.equal(parse('DECISION: APPROVED').decision, 'APPROVED');
   assert.equal(parse('DECISION: maybe').ok, false);
@@ -57,6 +65,9 @@ test('longestDigits is the longest run of digits', () => {
   assert.equal(longestDigits('12345678'), 8);
   assert.equal(longestDigits('1234 5678'), 4);
   assert.equal(longestDigits('9'), 1);
+  assert.equal(longestDigits('1'), 1);
+  assert.equal(longestDigits('12 123 12'), 3, 'the first longest run is kept');
+  assert.equal(longestDigits('123 12 1234'), 4);
   assert.equal(longestDigits('0123456789'), 10);
   assert.equal(longestDigits('x/ :@[`{ 12'), 2, 'characters just outside 0-9 are not digits');
   assert.equal(longestDigits(null), 0);

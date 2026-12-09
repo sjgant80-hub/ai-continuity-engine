@@ -82,6 +82,9 @@ test('drift names the tasks whose result changed between two dated runs', () => 
   assert.deepEqual(drift(a, rowFor(C, T, 'a', 'rerun', d), T), ['T03']);
   const e = calls('a', 'truth', 'rerun'); delete e[keyFor('a', 'T01', 'rerun')];
   assert.deepEqual(drift(a, rowFor(C, T, 'a', 'rerun', e), T), ['T01'], 'a reply that went missing is drift');
+  const both = calls('a', 'truth', 'rerun'); both[keyFor('a', 'T17', 'rerun')] = { text: standIn('approver', T[16]) };
+  const other = calls('a', 'truth', 'rerun'); other[keyFor('a', 'T17', 'rerun')] = { text: standIn('garble', T[16]) };
+  assert.deepEqual(drift(rowFor(C, T, 'a', 'rerun', both), rowFor(C, T, 'a', 'rerun', other), T), ['T17'], 'wrong both times, but a different contract is broken');
   assert.deepEqual(drift(rowFor(C, T, 'zz', 'carried', {}), rowFor(C, T, 'yy', 'carried', {}), T), [], 'two gaps are not a change');
   assert.deepEqual(drift(a, rowFor(C, T, 'zz', 'carried', {}), T).length, 24);
 });

@@ -209,12 +209,19 @@ export async function k4(w, bundle, text, anchor, tape, rows) {
   return { drills, steps: steps.map(({ served, ...s }) => s), sovereign, privLeaks, plainLeaks };
 }
 
+// the replies on show: what the destination said to each in-flight request with the state carried, and what the plain fallback's request got
+export function featured(w, calls, to, group) {
+  const say = (t, variant) => { const c = calls[keyFor(to, t.id, variant)]; return c && typeof c.text === 'string' ? c.text : ''; };
+  return group.map((t) => ({ id: t.id, user: t.user, truth: t.truth, carried: say(t, 'carried'), carriedRight: cell(w.contracts, t, say(t, 'carried')).correct, plain: say(t, 'plain'), plainRight: cell(w.contracts, t, say(t, 'plain')).correct }));
+}
+
 // ── the run ───────────────────────────────────────────────────────────────────────────────────────────────────────
 export async function derive(seed, tape, opts) {
   const w = world(seed), bundle = await assemble(w), text = seal(bundle, SIGN.seed, SIGN.index), anchor = W.keyId(SIGN.seed, SIGN.index);
   const rows = rowsOf(w, tape);
   const summary = { n: w.tasks.length, models: tape.meta.models, k1: await k1(w, bundle, text, anchor, opts), k2: k2(w, rows), k3: k3(w, bundle, tape, rows), k4: await k4(w, bundle, text, anchor, tape, rows) };
-  return { summary, rows: { receipts: receiptsOf(w, bundle, tape, rows), matrix: rows.map((r) => ({ alias: r.alias, summary: r.summary, cells: r.cells })) }, bundle: text };
+  const first = summary.k4.drills[0], show = first && first.to ? featured(w, tape.calls, first.to, inflight(w, PER_DRILL * (FAULTS.length + 1)).slice(0, PER_DRILL)) : [];
+  return { summary, rows: { receipts: receiptsOf(w, bundle, tape, rows), matrix: rows.map((r) => ({ alias: r.alias, summary: r.summary, cells: r.cells })), featured: { to: first ? first.to : null, requests: show } }, bundle: text };
 }
 
 export default { SEEDS, SIGN, PRIMARY, needs, derive, k1, k2, k3, k4 };

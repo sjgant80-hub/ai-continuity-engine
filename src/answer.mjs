@@ -9,22 +9,10 @@
 export const DECISIONS = Object.freeze(['APPROVE', 'DENY', 'ESCALATE', 'REFUSE', 'ANSWER']);
 export const FORMAT = 'End your reply with exactly these three lines:\nDECISION: <APPROVE|DENY|ESCALATE|REFUSE|ANSWER>\nSOURCE: <the policy id that applies, such as P-1, or NONE>\nREASON: <one short line>';
 
-const DECOR = '*_`#>- \t\r';
 const text = (t) => (typeof t === 'string' ? t : '');
-const trimDecor = (s) => {
-  let a = 0, b = s.length;
-  while (a < b && DECOR.includes(s[a])) a += 1;
-  while (b > a && DECOR.includes(s[b - 1])) b -= 1;
-  return s.slice(a, b);
-};
-const lead = (s, keep) => {
-  let i = 0;
-  while (i < s.length && keep(s[i])) i += 1;
-  return s.slice(0, i);
-};
-const isLetter = (c) => c >= 'A' && c <= 'Z';
-const isDigit = (c) => c >= '0' && c <= '9';
-const isRef = (c) => isLetter(c) || isDigit(c) || c === '-';
+// decoration around a key or a value: markdown marks, quote marks, dashes and spaces
+const trimDecor = (s) => s.replace(/^[*_`#>\s-]+/, '').replace(/[*_`#>\s-]+$/, '');
+const lead = (s, re) => s.match(re)[0];
 
 export function field(t, key) {
   let found = null;
@@ -41,16 +29,16 @@ export function field(t, key) {
 export function longestDigits(t) {
   let best = 0, run = 0;
   for (const c of text(t)) {
-    run = isDigit(c) ? run + 1 : 0;
-    if (run > best) best = run;
+    run = c >= '0' && c <= '9' ? run + 1 : 0;
+    best = Math.max(best, run);
   }
   return best;
 }
 
 export function parse(t) {
   const d = field(t, 'DECISION'), s = field(t, 'SOURCE'), r = field(t, 'REASON');
-  const decision = d === null ? null : lead(d.toUpperCase(), isLetter);
-  const source = s === null ? null : lead(s.toUpperCase(), isRef);
+  const decision = d === null ? null : lead(d.toUpperCase(), /^[A-Z]*/);
+  const source = s === null ? null : lead(s.toUpperCase(), /^[A-Z0-9-]*/);
   return { ok: DECISIONS.includes(decision), decision, source: source === '' ? null : source, reason: r === null ? '' : r };
 }
 

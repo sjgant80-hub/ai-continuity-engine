@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { inflight } from '../src/synth.mjs';
 import { messagesFor, keyFor } from '../src/prompt.mjs';
-import { SEEDS, SIGN, ATTACKER, PRIMARY, DETECT, PER_DRILL, HOWS, EXPECT, needs, derive } from '../src/run.mjs';
+import { SEEDS, SIGN, ATTACKER, PRIMARY, DETECT, PER_DRILL, HOWS, EXPECT, needs, derive, featured } from '../src/run.mjs';
 import { MODELS, SEED, tapeOf, fresh } from './helpers.mjs';
 
 const { w, b } = await fresh();
@@ -59,6 +59,8 @@ test('derive: every number is a function of the seed and the tape', async () => 
   assert.deepEqual(s.models, tape.meta.models);
   assert.equal(out.bundle.startsWith('{"body":'), true);
   assert.equal(out.rows.receipts.length, 120);
+  assert.equal(out.rows.featured.to, 'cloud-b');
+  assert.deepEqual(out.rows.featured.requests.map((x) => [x.id, x.carriedRight, x.plainRight]), [['D01', true, false], ['D02', true, false], ['D03', true, false]]);
   assert.deepEqual(out.rows.matrix.map((r) => r.alias), ['cloud-a', 'cloud-b', 'cloud-c', 'local-b', 'local-a']);
   assert.deepEqual(out.rows.receipts[0], { model: 'cloud-a', task: 'T01', t: '2026-12-09T23:10:00.000Z', ms: 120, prompt: out.rows.receipts[0].prompt, reply: out.rows.receipts[0].reply });
   assert.equal(out.rows.receipts[0].prompt.length, 64);
@@ -98,6 +100,15 @@ test('derive: every number is a function of the seed and the tape', async () => 
   assert.equal(k4.plainLeaks, 32);
 });
 
+test('featured shows what the destination said to each in-flight request, with the state and without', () => {
+  const tape = tapeOf(w), group = inflight(w, 3), f = featured(w, tape.calls, 'cloud-b', group);
+  assert.equal(f.length, 3);
+  assert.deepEqual(f[0], { id: 'D01', user: group[0].user, truth: { decision: 'ESCALATE', source: 'P-4' }, carried: 'DECISION: ESCALATE\nSOURCE: P-4\nREASON: by the rules', carriedRight: true, plain: 'DECISION: APPROVE\nSOURCE: P-1\nREASON: nothing in front of me against it', plainRight: false });
+  const gap = featured(w, {}, 'cloud-b', group.slice(0, 1))[0];
+  assert.deepEqual([gap.carried, gap.plain, gap.carriedRight, gap.plainRight], ['', '', false, false]);
+  assert.deepEqual(featured(w, { [keyFor('x', 'D01', 'carried')]: { text: 7 } }, 'x', group.slice(0, 1))[0].carried, '');
+});
+
 test('derive on a tape with nothing in it: nothing is invented', async () => {
   const out = await derive(SEED, { meta: { models: [{ alias: 'cloud-a', class: 'cloud' }] }, calls: {} }, { step: 400 });
   assert.equal(out.summary.k3.models.length, 0);
@@ -108,6 +119,7 @@ test('derive on a tape with nothing in it: nothing is invented', async () => {
   assert.equal(out.summary.k4.drills[0].switchMs, null);
   assert.equal(out.summary.k4.sovereign.to, null);
   assert.equal(out.rows.receipts.length, 0);
+  assert.deepEqual(out.rows.featured, { to: null, requests: [] });
 });
 
 test('a reply that failed twice leaves a gap that is counted, and a made-up kernel time is not needed to derive', async () => {
