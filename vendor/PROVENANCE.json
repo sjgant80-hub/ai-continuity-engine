@@ -1,0 +1,54 @@
+{
+ "v": "ai-continuity-engine-provenance/1",
+ "note": "Everything below is copied byte for byte from the repository named, at the commit named, and held by test/vendor.test.mjs. Nothing here is edited. The router laws come from a private repository and are pure functions: no key, no address, no receipt. LIGHT's dictionary (dict/v1.txt) is NOT vendored: this repository keeps its stores as plain JSON until a scrubbed dictionary lands.",
+ "files": {
+  "src/learned-checkpoint.mjs": {
+   "from": "sjgant80-hub/git-revert-for-ai",
+   "path": "src/learned-checkpoint.mjs",
+   "commit": "19e3d00db47acc025f234d1a737c8a72576755f7",
+   "sha256": "c2082b720d886c40f341fee8365f7adc1da5a592e9d71a25847113e00740abea"
+  },
+  "vendor/organs/genome-spec.mjs": {
+   "from": "sjgant80-hub/git-revert-for-ai",
+   "path": "vendor/organs/genome-spec.mjs",
+   "commit": "19e3d00db47acc025f234d1a737c8a72576755f7",
+   "sha256": "a5dc95eb69460891115afad6c2d6d71ec5d88e5c43f8df419fccb5512fa28ae9"
+  },
+  "vendor/organs/roll.mjs": {
+   "from": "sjgant80-hub/git-revert-for-ai",
+   "path": "vendor/organs/roll.mjs",
+   "commit": "19e3d00db47acc025f234d1a737c8a72576755f7",
+   "sha256": "0c3054df464e62800166fe14a0fb7fbab7cefdca68977ee2271bbe29f02455e0"
+  },
+  "vendor/organs/escrow.mjs": {
+   "from": "sjgant80-hub/git-revert-for-ai",
+   "path": "vendor/organs/escrow.mjs",
+   "commit": "19e3d00db47acc025f234d1a737c8a72576755f7",
+   "sha256": "d7f63d286ca4fd93a50a455468384e297f2c3031ab88dede479b5d90ecb66bb8"
+  },
+  "vendor/router/rules.mjs": {
+   "from": "sjgant80-hub/kar-router (private)",
+   "path": "rules.mjs",
+   "commit": "f6949d1a0b61d62172bf7434778d820bb90403dd",
+   "sha256": "5ea9760cc512e753aef587386cccab1836bd52927dfd73700e72fdfbc33e9596"
+  },
+  "vendor/router/quota-law.mjs": {
+   "from": "sjgant80-hub/kar-router (private)",
+   "path": "quota-law.mjs",
+   "commit": "f6949d1a0b61d62172bf7434778d820bb90403dd",
+   "sha256": "6cecb22b93d55f06509b4658406bf302a75367fd852c329526a81760ef73ed5f"
+  },
+  "src/hash.mjs": {
+   "from": "sjgant80-hub/ai-black-box",
+   "path": "src/hash.mjs",
+   "commit": "ec25d86dacc74990069c02e0a9281bfec804c9df",
+   "sha256": "31417f9a8b8470c1d6eea5171a4be2b62e8665fe71fc794b2c19328471014664"
+  },
+  "src/wots.mjs": {
+   "from": "sjgant80-hub/ai-black-box",
+   "path": "src/wots.mjs",
+   "commit": "ec25d86dacc74990069c02e0a9281bfec804c9df",
+   "sha256": "34c97f6cae4422d04dff0f63e4ce824459255c34010092d30621272c1b327aa6"
+  }
+ }
+}
