@@ -135,6 +135,15 @@ test('the incumbent is found by name, a missing re-run is no drift, and with no 
   assert.deepEqual(only.k4.drills[0].report.lost.length, 8, 'private work is held when no local provider is left');
 });
 
+test('the re-run gap counts only the replies that were made', async () => {
+  const tape = tapeOf(w);
+  tape.calls[keyFor('cloud-a', 'T01', 'carried')] = { text: '', ms: 0, t: '2026-12-10T09:00:00.000Z', status: 502, tries: 8 };
+  delete tape.calls[keyFor('cloud-a', 'T02', 'carried')];
+  const s = (await derive(SEED, tape, { step: 400 })).summary;
+  assert.equal(s.k3.gapMs, 33600000, 'from the last first-run reply to the first re-run reply');
+  assert.equal(s.k3.reran, true);
+});
+
 test('derive on a tape with nothing in it: nothing is invented', async () => {
   const out = await derive(SEED, { meta: { models: [{ alias: 'cloud-a', class: 'cloud' }] }, calls: {} }, { step: 400 });
   assert.equal(out.summary.k3.models.length, 0);

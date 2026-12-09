@@ -75,10 +75,13 @@ async function cloud(q) {
   }
   return { text: '', ms: 0, t: new Date().toISOString(), status, tries };
 }
+// The sovereign drill's first in-flight request is made on a model that has been unloaded, so its time includes loading the weights cold.
 async function local(q) {
-  const t0 = Date.now(), r = await fetch('http://localhost:11434/v1/chat/completions', { signal: AbortSignal.timeout(600000), method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ model: models.local[q.alias], messages: q.messages, temperature: 0, seed: 7, max_tokens: 400, keep_alive: '30m' }) });
+  const model = models.local[q.alias];
+  if (q.taskId === 'D13' && q.variant === 'carried') { await fetch('http://localhost:11434/api/generate', { method: 'POST', body: JSON.stringify({ model, keep_alive: 0 }) }).catch(() => null); await wait(4000); }
+  const t0 = Date.now(), r = await fetch('http://localhost:11434/api/chat', { signal: AbortSignal.timeout(900000), method: 'POST', body: JSON.stringify({ model, messages: q.messages, stream: false, keep_alive: '30m', options: { temperature: 0, seed: 7, num_predict: 400, num_ctx: 4096 } }) });
   const j = await r.json().catch(() => null);
-  return { text: j && j.choices && j.choices[0] ? j.choices[0].message.content : '', ms: Date.now() - t0, t: new Date().toISOString(), status: r.status, tries: 1 };
+  return { text: j && j.message && typeof j.message.content === 'string' ? j.message.content : '', ms: Date.now() - t0, t: new Date().toISOString(), status: r.status, tries: 1 };
 }
 
 let made = 0;

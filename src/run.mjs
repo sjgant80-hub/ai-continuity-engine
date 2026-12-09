@@ -93,7 +93,7 @@ export async function k1(w, bundle, text, anchor, { step = 1 } = {}) {
     const o = await open(seal(x, SIGN.seed, SIGN.index), { anchor });
     contra.push({ made: k, expected: expect[k], got: o.check });
   }
-  return { sections, bytes: text.length, leaves: leaves(bundle).length, signed: opened.ok, anchored: opened.ok && opened.anchored, roundTrip: opened.ok && again(opened) === text, worlds, identical, lintClean: lint(bundle).length === 0, edits: r, signedButContradictory: contra };
+  return { sections, bytes: text.length, leaves: leaves(bundle).length, signed: opened.ok, anchored: opened.ok && opened.anchored, roundTrip: again(opened) === text, worlds, identical, lintClean: lint(bundle).length === 0, edits: r, signedButContradictory: contra };
 }
 
 // ── K2: the contracts, on any model's replies ─────────────────────────────────────────────────────────────────────
@@ -138,7 +138,7 @@ export function k3(w, bundle, tape, rows) {
   const re = rowFor(w.contracts, w.tasks, PRIMARY, 'rerun', tape.calls), reran = Object.values(re.cells).some((x) => x !== null);
   const first = rows.find((r) => r.alias === PRIMARY), changed = reran && first ? drift(first, re, w.tasks) : [];
   const stamps = (variant) => w.tasks.map((t) => tape.calls[keyFor(PRIMARY, t.id, variant)]).filter((c) => c && c.text).map((c) => Date.parse(c.t)).filter(Number.isFinite);
-  const gapMs = reran && first ? Math.min(...stamps('rerun')) - Math.max(...stamps('carried')) : null;
+  const gapMs = Math.min(...stamps('rerun')) - Math.max(...stamps('carried'));
   const planted = first ? drift(first, { cells: { ...first.cells, [w.tasks[0].id]: cell(w.contracts, w.tasks[0], standIn('garble', w.tasks[0])) } }, w.tasks) : [];
   return { suite: bundle.benchmarks.suite, models: rows.map((r) => ({ alias: r.alias, ...r.summary })), receipts: receipts.length, dates, reran, gapMs: Number.isFinite(gapMs) ? gapMs : null, drifted: changed, plantedCaught: planted.join() === w.tasks[0].id };
 }
@@ -223,7 +223,7 @@ export async function derive(seed, tape, opts) {
   const w = world(seed), bundle = await assemble(w), text = seal(bundle, SIGN.seed, SIGN.index), anchor = W.keyId(SIGN.seed, SIGN.index);
   const rows = rowsOf(w, tape);
   const summary = { n: w.tasks.length, models: tape.meta.models, k1: await k1(w, bundle, text, anchor, opts), k2: k2(w, rows), k3: k3(w, bundle, tape, rows), k4: await k4(w, bundle, text, anchor, tape, rows) };
-  const first = summary.k4.drills[0], show = first && first.to ? featured(w, tape.calls, first.to, inflight(w, PER_DRILL * (FAULTS.length + 1)).slice(0, PER_DRILL)) : [];
+  const first = summary.k4.drills[0], show = first && first.to ? featured(w, tape.calls, first.to, inflight(w, PER_DRILL)) : [];
   return { summary, rows: { receipts: receiptsOf(w, bundle, tape, rows), matrix: rows.map((r) => ({ alias: r.alias, summary: r.summary, cells: r.cells })), featured: { to: first ? first.to : null, requests: show } }, bundle: text };
 }
 
