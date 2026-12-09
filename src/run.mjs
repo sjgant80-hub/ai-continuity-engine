@@ -137,8 +137,10 @@ export function k3(w, bundle, tape, rows) {
   const dates = [...new Set(Object.values(tape.calls).map((c) => (typeof c.t === 'string' ? c.t.slice(0, 10) : null)).filter((d) => d !== null))].sort();
   const re = rowFor(w.contracts, w.tasks, PRIMARY, 'rerun', tape.calls), reran = Object.values(re.cells).some((x) => x !== null);
   const first = rows.find((r) => r.alias === PRIMARY), changed = reran && first ? drift(first, re, w.tasks) : [];
+  const stamps = (variant) => w.tasks.map((t) => tape.calls[keyFor(PRIMARY, t.id, variant)]).filter((c) => c && c.text).map((c) => Date.parse(c.t)).filter(Number.isFinite);
+  const gapMs = reran && first ? Math.min(...stamps('rerun')) - Math.max(...stamps('carried')) : null;
   const planted = first ? drift(first, { cells: { ...first.cells, [w.tasks[0].id]: cell(w.contracts, w.tasks[0], standIn('garble', w.tasks[0])) } }, w.tasks) : [];
-  return { suite: bundle.benchmarks.suite, models: rows.map((r) => ({ alias: r.alias, ...r.summary })), receipts: receipts.length, dates, reran, drifted: changed, plantedCaught: planted.join() === w.tasks[0].id };
+  return { suite: bundle.benchmarks.suite, models: rows.map((r) => ({ alias: r.alias, ...r.summary })), receipts: receipts.length, dates, reran, gapMs: Number.isFinite(gapMs) ? gapMs : null, drifted: changed, plantedCaught: planted.join() === w.tasks[0].id };
 }
 export const receiptsOf = (w, bundle, tape, rows) => {
   const out = [];

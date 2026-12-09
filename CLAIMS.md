@@ -58,9 +58,9 @@ Pass: 6 of 6 valid; 10 of 10 refused; 0 breaches on correct replies; planted equ
 
 **K3 · Continuous cross-model testing.** The same suite (one hash) runs on at least 3 models or providers, at least 90% of
 cells answered for each. Every reply is a dated receipt: time, prompt hash, reply hash, latency. A capability matrix is made
-per task and per contract. The suite is then run again on the incumbent on a second UTC date, and the drift between the dates
-is reported. *Control:* a reply swapped for a broken one is caught by the drift check. Pass: at least 3 models, each at least
-90% answered; receipts equal answered replies; two UTC dates; the planted swap caught.
+per task and per contract. The suite is then run again on the incumbent at least 6 hours after its first run, and the drift between
+the two runs is reported. *Control:* a reply swapped for a broken one is caught by the drift check. Pass: at least 3 models, each at least
+90% answered; receipts equal answered replies; the re-run at least 6 hours after the first run; the planted swap caught.
 
 **K4 · A tested disaster-recovery drill.** The incumbent (`cloud-a`) vanishes four ways: an outage, a withdrawn model, a
 payment demand at the price step (402), a refusal on terms or access (403). Each is classified correctly (the router's own

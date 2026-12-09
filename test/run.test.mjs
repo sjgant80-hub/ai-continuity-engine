@@ -82,7 +82,7 @@ test('derive: every number is a function of the seed and the tape', async () => 
   const k3 = s.k3;
   assert.equal(k3.suite, w.benchmarks.suite);
   assert.deepEqual(k3.models.map((m) => [m.alias, m.answered, m.correct, m.fails]), [['cloud-a', 24, 24, 0], ['cloud-b', 24, 24, 0], ['cloud-c', 24, 4, 20], ['local-b', 24, 20, 2], ['local-a', 24, 5, 12]]);
-  assert.deepEqual([k3.receipts, k3.dates, k3.reran, k3.drifted, k3.plantedCaught], [120, ['2026-12-09', '2026-12-10'], true, [], true]);
+  assert.deepEqual([k3.receipts, k3.dates, k3.reran, k3.gapMs, k3.drifted, k3.plantedCaught], [120, ['2026-12-09', '2026-12-10'], true, 33600000, [], true]);
 
   const k4 = s.k4;
   assert.deepEqual(k4.drills.map((d) => [d.fault, d.kind, d.to, d.toPrivate, d.restored, d.cooled, d.detectMs, d.kernelMs, d.switchMs]), [
@@ -127,7 +127,7 @@ test('the incumbent is found by name, a missing re-run is no drift, and with no 
   assert.deepEqual(s.k3.drifted, [], 'the re-run is compared with the incumbent, not with whichever model is first');
   assert.equal(s.k3.plantedCaught, true);
   const none = (await derive(SEED, tapeOf(w, MODELS, { rerun: false }), { step: 400 })).summary;
-  assert.deepEqual([none.k3.reran, none.k3.drifted], [false, []]);
+  assert.deepEqual([none.k3.reran, none.k3.drifted, none.k3.gapMs], [false, [], null]);
   const only = (await derive(SEED, tapeOf(w, cloud), { step: 400 })).summary;
   assert.equal(only.k4.privLeaks, 0);
   assert.deepEqual(only.k4.steps.map((x) => x.to), ['cloud-b', 'cloud-c', null]);
