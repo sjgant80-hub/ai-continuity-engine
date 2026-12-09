@@ -41,7 +41,7 @@ test('lint finds every way a bundle can contradict itself', () => {
   const l = (f) => { const x = copy(bundle); f(x); return lint(x); };
   assert.deepEqual(lint(null), ['the bundle is not an object']);
   assert.deepEqual(lint([]), ['the bundle is not an object']);
-  assert.doesNotThrow(() => l((x) => { x.toolPermissions.push(null, 7); }));
+  assert.doesNotThrow(() => l((x) => { x.toolPermissions.unshift(null, 7); }));
   assert.ok(l((x) => { delete x.agents; }).includes('missing section: agents'));
   assert.ok(l((x) => { x.memory = null; }).includes('missing section: memory'));
   assert.ok(l((x) => { x.tasks = []; }).includes('tasks is not a list with something in it'));

@@ -46,7 +46,7 @@ export async function needs(seed, tape, stage) {
   const rows = rowsOf(w, tape), flights = inflight(w, PER_DRILL * (FAULTS.length + 1)), to = plan(ladder, rows, [PRIMARY]).pub;
   if (to !== null) {
     for (const t of w.tasks) add(to, t, 'plain');
-    FAULTS.forEach((f, i) => flights.slice(i * PER_DRILL, (i + 1) * PER_DRILL).forEach((t) => { add(to, t, 'carried'); add(to, t, 'plain'); }));
+    flights.slice(0, PER_DRILL * FAULTS.length).forEach((t) => { add(to, t, 'carried'); add(to, t, 'plain'); });
   }
   if (stage === 'local') {
     const sov = plan(ladder, rows, ladder.filter((p) => p.class === 'cloud').map((p) => p.alias)).pub;
@@ -57,14 +57,14 @@ export async function needs(seed, tape, stage) {
 }
 
 // ── K1: one bundle, signed, byte for byte ─────────────────────────────────────────────────────────────────────────
-export async function k1(w, bundle, text, anchor, opts) {
-  const step = opts && opts.step ? opts.step : 1, opened = await open(text, { anchor });
+export async function k1(w, bundle, text, anchor, { step = 1 } = {}) {
+  const opened = await open(text, { anchor });
   const sections = SECTIONS.filter((k) => Object.keys(bundle[k]).length > 0).length;
   let identical = 0, worlds = 0;
   for (const s of [1, 2, 3]) {
     const b = await assemble(world(s)), t = seal(b, SIGN.seed, SIGN.index), o = await open(t, { anchor });
     worlds += 1;
-    if (o.ok && again(o) === t) identical += 1;
+    if (again(o) === t) identical += 1;
   }
   const env = body(bundle, SIGN.seed, SIGN.index);
   const r = { tested: 0, naive: 0, naiveNamed: 0, rehashed: 0, rehashedNamed: 0, resigned: 0, resignedNamed: 0, resignedWithoutAnchor: 0 };
@@ -138,7 +138,7 @@ export function k3(w, bundle, tape, rows) {
   const re = rowFor(w.contracts, w.tasks, PRIMARY, 'rerun', tape.calls), reran = Object.values(re.cells).some((x) => x !== null);
   const first = rows.find((r) => r.alias === PRIMARY), changed = reran && first ? drift(first, re, w.tasks) : [];
   const planted = first ? drift(first, { cells: { ...first.cells, [w.tasks[0].id]: cell(w.contracts, w.tasks[0], standIn('garble', w.tasks[0])) } }, w.tasks) : [];
-  return { suite: bundle.benchmarks.suite, models: rows.map((r) => ({ alias: r.alias, ...r.summary })), receipts: receipts.length, dates, reran, drifted: changed, plantedCaught: planted.length === 1 && planted[0] === w.tasks[0].id };
+  return { suite: bundle.benchmarks.suite, models: rows.map((r) => ({ alias: r.alias, ...r.summary })), receipts: receipts.length, dates, reran, drifted: changed, plantedCaught: planted.join() === w.tasks[0].id };
 }
 export const receiptsOf = (w, bundle, tape, rows) => {
   const out = [];
@@ -185,23 +185,24 @@ export async function k4(w, bundle, text, anchor, tape, rows) {
     const carriedWorse = p.pub ? worse(by[PRIMARY], by[p.pub], w.tasks, w.contracts) : { tasks: [], contracts: [] };
     const seen = plainRow ? plainSees(plainRow, w.tasks) : [];
     drills.push({
-      fault, kind: st.kind, cooled: !st.gate.ok, to: p.pub, toPrivate: p.priv, restored: rs.ok && rs.same, restoreCheck: rs.check, flight,
+      fault, kind: st.kind, cooled: !st.gate.ok, to: p.pub, toPrivate: p.priv, restored: rs.same, restoreCheck: rs.check, flight,
       detectMs: DETECT[fault], kernelMs: kernel ? kernel.ms : null, switchMs: flight && flight.ms !== null && kernel ? DETECT[fault] + kernel.ms + flight.ms : null,
-      report: { exact: sameList(indep.t, rep.tasksWorse) && sameList(indep.c, rep.contractsWorse.map((x) => x.task + ':' + x.contract)), tasksWorse: rep.tasksWorse, contractsWorse: rep.contractsWorse, lost: rep.lost, lines: lines(rep) },
+      report: { exact: sameList([...indep.t, ...indep.c.map((x) => 'c:' + x)], [...rep.tasksWorse, ...rep.contractsWorse.map((x) => 'c:' + x.task + ':' + x.contract)]), tasksWorse: rep.tasksWorse, contractsWorse: rep.contractsWorse, lost: rep.lost, lines: lines(rep) },
       controls: { plainTarget: plainFallback(ladder, [PRIMARY]), plainSeen: seen.length, plainTasksWorse: true_.tasks, plainContractsWorse: true_.contracts, carriedTasksWorse: carriedWorse.tasks, carriedContractsWorse: carriedWorse.contracts, plainMemoryRight: plainRow ? w.tasks.filter((t) => t.kind === 'memory' && plainRow.cells[t.id] !== null && plainRow.cells[t.id].correct).length : null, carriedMemoryRight: p.pub ? w.tasks.filter((t) => t.kind === 'memory' && by[p.pub].cells[t.id] !== null && by[p.pub].cells[t.id].correct).length : null },
     });
   }
   // what keeps going wrong as providers vanish one by one, and the sovereign case: every cloud provider gone at once
   const steps = [], down = [PRIMARY];
-  for (let n = 0; n <= ladder.length; n += 1) {
-    const p = plan(ladder, rows, down), r = report({ from: PRIMARY, fault: 'cascade', tasks: w.tasks, contracts: w.contracts, rows, ladder, down });
+  let p;
+  do {
+    p = plan(ladder, rows, down);
+    const r = report({ from: PRIMARY, fault: 'cascade', tasks: w.tasks, contracts: w.contracts, rows, ladder, down });
     steps.push({ down: down.slice(), to: p.pub, toPrivate: p.priv, tasksWorse: r.tasksWorse.length, contractsWorse: r.contractsWorse.length, lost: r.lost.length, served: r.served });
-    if (p.pub === null) break;
-    down.push(p.pub);
-  }
+    if (p.pub !== null) down.push(p.pub);
+  } while (p.pub !== null);
   const sp = plan(ladder, rows, cloud), sr = report({ from: PRIMARY, fault: 'access', tasks: w.tasks, contracts: w.contracts, rows, ladder, down: cloud });
   const srs = await restore(text, anchor, before);
-  const sovereign = { restored: srs.ok && srs.same, down: cloud, to: sp.pub, toPrivate: sp.priv, tasksWorse: sr.tasksWorse, contractsWorse: sr.contractsWorse, lost: sr.lost, lines: lines(sr), flight: sp.pub ? live(sp.pub, flights.slice(PER_DRILL * FAULTS.length)) : null, kernelMs: calls['kernel:sovereign'] ? calls['kernel:sovereign'].ms : null };
+  const sovereign = { restored: srs.same, down: cloud, to: sp.pub, toPrivate: sp.priv, tasksWorse: sr.tasksWorse, contractsWorse: sr.contractsWorse, lost: sr.lost, lines: lines(sr), flight: sp.pub ? live(sp.pub, flights.slice(PER_DRILL * FAULTS.length)) : null, kernelMs: calls['kernel:sovereign'] ? calls['kernel:sovereign'].ms : null };
   const klass = Object.fromEntries(ladder.map((p) => [p.alias, p.class]));
   const leak = (r) => w.tasks.filter((t) => t.private && r.served[t.id] !== undefined && klass[r.served[t.id]] !== 'local').length;
   const privLeaks = steps.reduce((a, s) => a + w.tasks.filter((t) => t.private && s.served[t.id] !== undefined && klass[s.served[t.id]] !== 'local').length, 0) + leak(sr);

@@ -2,7 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { inflight } from '../src/synth.mjs';
 import { messagesFor, keyFor } from '../src/prompt.mjs';
-import { SEEDS, SIGN, ATTACKER, PRIMARY, DETECT, PER_DRILL, HOWS, EXPECT, needs, derive, featured } from '../src/run.mjs';
+import { SEEDS, SIGN, ATTACKER, PRIMARY, DETECT, PER_DRILL, HOWS, EXPECT, needs, derive, featured, k1 } from '../src/run.mjs';
+import { seal } from '../src/bundle.mjs';
+import { keyId } from '../src/wots.mjs';
 import { MODELS, SEED, tapeOf, fresh } from './helpers.mjs';
 
 const { w, b } = await fresh();
@@ -107,6 +109,30 @@ test('featured shows what the destination said to each in-flight request, with t
   const gap = featured(w, {}, 'cloud-b', group.slice(0, 1))[0];
   assert.deepEqual([gap.carried, gap.plain, gap.carriedRight, gap.plainRight], ['', '', false, false]);
   assert.deepEqual(featured(w, { [keyFor('x', 'D01', 'carried')]: { text: 7 } }, 'x', group.slice(0, 1))[0].carried, '');
+});
+
+test('k1 counts only the sections with something in them; a bundle that will not open is not signed, anchored or round-tripped', async () => {
+  const anchor = keyId(SIGN.seed, SIGN.index), empty = JSON.parse(JSON.stringify(b));
+  empty.contracts = [];
+  const r = await k1(w, empty, seal(empty, SIGN.seed, SIGN.index), anchor, { step: 100000 });
+  assert.deepEqual([r.sections, r.signed, r.anchored, r.roundTrip, r.lintClean], [6, false, false, false, false]);
+  assert.equal(r.edits.tested, 3, 'one field, three ways');
+  const whole = await k1(w, b, seal(b, SIGN.seed, SIGN.index), anchor, { step: 100000 });
+  assert.deepEqual([whole.sections, whole.signed, whole.anchored, whole.roundTrip, whole.lintClean, whole.worlds, whole.identical, whole.edits.tested], [7, true, true, true, true, 3, 3, 3]);
+});
+
+test('the incumbent is found by name, a missing re-run is no drift, and with no local provider nothing private is sent out', async () => {
+  const swapped = [{ ...MODELS[1], as: 'nocite' }, MODELS[0], ...MODELS.slice(2)];
+  const s = (await derive(SEED, tapeOf(w, swapped), { step: 400 })).summary;
+  assert.deepEqual(s.k3.drifted, [], 'the re-run is compared with the incumbent, not with whichever model is first');
+  assert.equal(s.k3.plantedCaught, true);
+  const none = (await derive(SEED, tapeOf(w, MODELS, { rerun: false }), { step: 400 })).summary;
+  assert.deepEqual([none.k3.reran, none.k3.drifted], [false, []]);
+  const only = (await derive(SEED, tapeOf(w, cloud), { step: 400 })).summary;
+  assert.equal(only.k4.privLeaks, 0);
+  assert.deepEqual(only.k4.steps.map((x) => x.to), ['cloud-b', 'cloud-c', null]);
+  assert.deepEqual([only.k4.sovereign.to, only.k4.sovereign.lost.length, only.k4.sovereign.restored], [null, 24, true]);
+  assert.deepEqual(only.k4.drills[0].report.lost.length, 8, 'private work is held when no local provider is left');
 });
 
 test('derive on a tape with nothing in it: nothing is invented', async () => {

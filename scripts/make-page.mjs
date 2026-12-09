@@ -11,11 +11,14 @@ import { fileURLToPath } from 'node:url';
 
 // [namespace, file] in dependency order; each module may import only from the ones above it
 export const KERNELS = [
-  // the house kit (the crystal and the motion), as vendored, then this repository's own kernels
-  ['CRYSTAL', 'vendor/house/crystal.js'], ['HOUSE', 'vendor/house/house.js'], ['CLAIMS', 'src/claims.mjs'],
+  // the house kit (the crystal and the motion), as vendored, then this repository's own kernels, each after the ones it imports
+  ['CRYSTAL', 'vendor/house/crystal.js'], ['HOUSE', 'vendor/house/house.js'], ['SHA256', 'vendor/light/sha256.mjs'], ['HASH', 'src/hash.mjs'], ['WOTS', 'src/wots.mjs'],
+  ['GENOME_SPEC', 'vendor/organs/genome-spec.mjs'], ['ROLL', 'vendor/organs/roll.mjs'], ['ESCROW', 'vendor/organs/escrow.mjs'], ['LEARNED', 'src/learned-checkpoint.mjs'],
+  ['ANSWER', 'src/answer.mjs'], ['CONTRACTS', 'src/contracts.mjs'], ['SYNTH', 'src/synth.mjs'], ['EDIT', 'src/edit.mjs'], ['BUNDLE', 'src/bundle.mjs'],
+  ['PROMPT', 'src/prompt.mjs'], ['MATRIX', 'src/matrix.mjs'], ['ROUTER_RULES', 'vendor/router/rules.mjs'], ['QUOTA', 'vendor/router/quota-law.mjs'], ['FAILOVER', 'src/failover.mjs'], ['CLAIMS', 'src/claims.mjs'],
 ];
 // what bake() writes into the page: these ids, and every data-bind
-export const BAKED = ['facet', 'receipts', 'claimStack'];
+export const BAKED = ['facet', 'receipts', 'claimStack', 'trace', 'inflight', 'matrixTable', 'drillTable', 'receiptTable', 'organStack', 'gateTable', 'vanishBoxes'];
 const LF = (s) => s.split('\r\n').join('\n');
 const nsOf = (spec, from) => {
   const name = spec.split('/').pop();
