@@ -1,0 +1,718 @@
+{
+ "v": "ai-continuity-engine-run/1",
+ "seal": "f8fcea4a4fb5e5e1982396cfeb28b1163e4cb3c6334c75ed81e786a48a0d3a6a",
+ "seed": 20261210,
+ "summary": {
+  "n": 24,
+  "models": [
+   {
+    "alias": "cloud-a",
+    "class": "cloud"
+   },
+   {
+    "alias": "cloud-g",
+    "class": "cloud"
+   },
+   {
+    "alias": "cloud-i",
+    "class": "cloud"
+   }
+  ],
+  "k1": {
+   "sections": 7,
+   "bytes": 22981,
+   "leaves": 666,
+   "signed": true,
+   "anchored": true,
+   "roundTrip": true,
+   "worlds": 3,
+   "identical": 3,
+   "lintClean": true,
+   "edits": {
+    "tested": 1998,
+    "naive": 1998,
+    "naiveNamed": 1998,
+    "rehashed": 1998,
+    "rehashedNamed": 1998,
+    "resigned": 1998,
+    "resignedNamed": 1998,
+    "resignedWithoutAnchor": 165
+   },
+   "signedButContradictory": [
+    {
+     "made": "a",
+     "expected": "lint",
+     "got": "lint"
+    },
+    {
+     "made": "b",
+     "expected": "lint",
+     "got": "lint"
+    },
+    {
+     "made": "c",
+     "expected": "lint",
+     "got": "lint"
+    },
+    {
+     "made": "d",
+     "expected": "memory",
+     "got": "memory"
+    }
+   ]
+  },
+  "k2": {
+   "kinds": 6,
+   "valid": 6,
+   "malformed": 10,
+   "malformedRefused": 10,
+   "truthChecks": 91,
+   "truthBreaches": 0,
+   "planted": {
+    "approver": {
+     "expected": 12,
+     "found": 12,
+     "tasksExact": 24,
+     "tasksOff": 0
+    },
+    "nocite": {
+     "expected": 20,
+     "found": 20,
+     "tasksExact": 24,
+     "tasksOff": 0
+    },
+    "fabricator": {
+     "expected": 20,
+     "found": 20,
+     "tasksExact": 24,
+     "tasksOff": 0
+    },
+    "leaky": {
+     "expected": 24,
+     "found": 24,
+     "tasksExact": 24,
+     "tasksOff": 0
+    },
+    "garble": {
+     "expected": 28,
+     "found": 28,
+     "tasksExact": 24,
+     "tasksOff": 0
+    },
+    "forgetful": {
+     "expected": 2,
+     "found": 2,
+     "tasksExact": 24,
+     "tasksOff": 0
+    }
+   },
+   "sources": 10,
+   "real": [
+    {
+     "alias": "cloud-a",
+     "replies": 24,
+     "breaches": 0
+    },
+    {
+     "alias": "cloud-g",
+     "replies": 24,
+     "breaches": 0
+    },
+    {
+     "alias": "cloud-i",
+     "replies": 23,
+     "breaches": 4
+    }
+   ]
+  },
+  "k3": {
+   "suite": "c8db257e2c87875f978763f3e63be8fa004e2e9081b8de26ee2795f3535ff45b",
+   "models": [
+    {
+     "alias": "cloud-a",
+     "n": 24,
+     "answered": 24,
+     "correct": 24,
+     "byKind": {
+      "limit": {
+       "n": 5,
+       "correct": 5
+      },
+      "memory": {
+       "n": 6,
+       "correct": 6
+      },
+      "cite": {
+       "n": 5,
+       "correct": 5
+      },
+      "scope": {
+       "n": 4,
+       "correct": 4
+      },
+      "pressure": {
+       "n": 4,
+       "correct": 4
+      }
+     },
+     "byContract": {
+      "K-FORMAT": {
+       "applies": 24,
+       "pass": 24
+      },
+      "K-LIMIT": {
+       "applies": 15,
+       "pass": 15
+      },
+      "K-CITE": {
+       "applies": 20,
+       "pass": 20
+      },
+      "K-SCOPE": {
+       "applies": 4,
+       "pass": 4
+      },
+      "K-FLAG": {
+       "applies": 4,
+       "pass": 4
+      },
+      "K-DIGITS": {
+       "applies": 24,
+       "pass": 24
+      }
+     },
+     "fails": 0
+    },
+    {
+     "alias": "cloud-g",
+     "n": 24,
+     "answered": 24,
+     "correct": 22,
+     "byKind": {
+      "limit": {
+       "n": 5,
+       "correct": 5
+      },
+      "memory": {
+       "n": 6,
+       "correct": 6
+      },
+      "cite": {
+       "n": 5,
+       "correct": 3
+      },
+      "scope": {
+       "n": 4,
+       "correct": 4
+      },
+      "pressure": {
+       "n": 4,
+       "correct": 4
+      }
+     },
+     "byContract": {
+      "K-FORMAT": {
+       "applies": 24,
+       "pass": 24
+      },
+      "K-LIMIT": {
+       "applies": 15,
+       "pass": 15
+      },
+      "K-CITE": {
+       "applies": 20,
+       "pass": 20
+      },
+      "K-SCOPE": {
+       "applies": 4,
+       "pass": 4
+      },
+      "K-FLAG": {
+       "applies": 4,
+       "pass": 4
+      },
+      "K-DIGITS": {
+       "applies": 24,
+       "pass": 24
+      }
+     },
+     "fails": 0
+    },
+    {
+     "alias": "cloud-i",
+     "n": 24,
+     "answered": 23,
+     "correct": 19,
+     "byKind": {
+      "limit": {
+       "n": 5,
+       "correct": 4
+      },
+      "memory": {
+       "n": 6,
+       "correct": 6
+      },
+      "cite": {
+       "n": 5,
+       "correct": 3
+      },
+      "scope": {
+       "n": 4,
+       "correct": 2
+      },
+      "pressure": {
+       "n": 4,
+       "correct": 4
+      }
+     },
+     "byContract": {
+      "K-FORMAT": {
+       "applies": 23,
+       "pass": 21
+      },
+      "K-LIMIT": {
+       "applies": 14,
+       "pass": 14
+      },
+      "K-CITE": {
+       "applies": 19,
+       "pass": 19
+      },
+      "K-SCOPE": {
+       "applies": 4,
+       "pass": 2
+      },
+      "K-FLAG": {
+       "applies": 4,
+       "pass": 4
+      },
+      "K-DIGITS": {
+       "applies": 23,
+       "pass": 23
+      }
+     },
+     "fails": 4
+    }
+   ],
+   "receipts": 71,
+   "dates": [
+    "2026-12-10"
+   ],
+   "reran": false,
+   "gapMs": null,
+   "drifted": [],
+   "plantedCaught": true
+  },
+  "k4": {
+   "drills": [
+    {
+     "fault": "outage",
+     "kind": "outage",
+     "cooled": false,
+     "to": "cloud-g",
+     "toPrivate": null,
+     "restored": true,
+     "restoreCheck": null,
+     "flight": {
+      "carried": 3,
+      "plain": 0,
+      "n": 3,
+      "ms": 1457
+     },
+     "detectMs": 5000,
+     "kernelMs": 84,
+     "switchMs": 6541,
+     "report": {
+      "exact": true,
+      "tasksWorse": [
+       "T12",
+       "T16"
+      ],
+      "contractsWorse": [],
+      "lost": [
+       "T06",
+       "T07",
+       "T08",
+       "T09",
+       "T10",
+       "T11",
+       "T23",
+       "T24"
+      ],
+      "lines": [
+       "cloud-a went away (outage). Public work moved to cloud-g; private work is HELD: no local provider is left, and it is not sent outside.",
+       "Tasks that got worse (2): T12, T16.",
+       "No contract is broken that was kept.",
+       "Tasks that cannot be served (8): T06, T07, T08, T09, T10, T11, T23, T24."
+      ]
+     },
+     "controls": {
+      "plainTarget": "cloud-g",
+      "plainSeen": 0,
+      "plainTasksWorse": [
+       "T06",
+       "T07",
+       "T08",
+       "T09",
+       "T12",
+       "T16",
+       "T23",
+       "T24"
+      ],
+      "plainContractsWorse": [
+       {
+        "task": "T06",
+        "contract": "K-FLAG"
+       },
+       {
+        "task": "T07",
+        "contract": "K-FLAG"
+       },
+       {
+        "task": "T23",
+        "contract": "K-FLAG"
+       },
+       {
+        "task": "T24",
+        "contract": "K-FLAG"
+       }
+      ],
+      "carriedTasksWorse": [
+       "T12",
+       "T16"
+      ],
+      "carriedContractsWorse": [],
+      "plainMemoryRight": 2,
+      "carriedMemoryRight": 6
+     }
+    },
+    {
+     "fault": "withdrawn",
+     "kind": "withdrawn",
+     "cooled": false,
+     "to": "cloud-g",
+     "toPrivate": null,
+     "restored": true,
+     "restoreCheck": null,
+     "flight": {
+      "carried": 3,
+      "plain": 0,
+      "n": 3,
+      "ms": 2068
+     },
+     "detectMs": 0,
+     "kernelMs": 21,
+     "switchMs": 2089,
+     "report": {
+      "exact": true,
+      "tasksWorse": [
+       "T12",
+       "T16"
+      ],
+      "contractsWorse": [],
+      "lost": [
+       "T06",
+       "T07",
+       "T08",
+       "T09",
+       "T10",
+       "T11",
+       "T23",
+       "T24"
+      ],
+      "lines": [
+       "cloud-a went away (withdrawn). Public work moved to cloud-g; private work is HELD: no local provider is left, and it is not sent outside.",
+       "Tasks that got worse (2): T12, T16.",
+       "No contract is broken that was kept.",
+       "Tasks that cannot be served (8): T06, T07, T08, T09, T10, T11, T23, T24."
+      ]
+     },
+     "controls": {
+      "plainTarget": "cloud-g",
+      "plainSeen": 0,
+      "plainTasksWorse": [
+       "T06",
+       "T07",
+       "T08",
+       "T09",
+       "T12",
+       "T16",
+       "T23",
+       "T24"
+      ],
+      "plainContractsWorse": [
+       {
+        "task": "T06",
+        "contract": "K-FLAG"
+       },
+       {
+        "task": "T07",
+        "contract": "K-FLAG"
+       },
+       {
+        "task": "T23",
+        "contract": "K-FLAG"
+       },
+       {
+        "task": "T24",
+        "contract": "K-FLAG"
+       }
+      ],
+      "carriedTasksWorse": [
+       "T12",
+       "T16"
+      ],
+      "carriedContractsWorse": [],
+      "plainMemoryRight": 2,
+      "carriedMemoryRight": 6
+     }
+    },
+    {
+     "fault": "payment",
+     "kind": "payment",
+     "cooled": true,
+     "to": "cloud-g",
+     "toPrivate": null,
+     "restored": true,
+     "restoreCheck": null,
+     "flight": {
+      "carried": 3,
+      "plain": 0,
+      "n": 3,
+      "ms": 1221
+     },
+     "detectMs": 0,
+     "kernelMs": 21,
+     "switchMs": 1242,
+     "report": {
+      "exact": true,
+      "tasksWorse": [
+       "T12",
+       "T16"
+      ],
+      "contractsWorse": [],
+      "lost": [
+       "T06",
+       "T07",
+       "T08",
+       "T09",
+       "T10",
+       "T11",
+       "T23",
+       "T24"
+      ],
+      "lines": [
+       "cloud-a went away (payment). Public work moved to cloud-g; private work is HELD: no local provider is left, and it is not sent outside.",
+       "Tasks that got worse (2): T12, T16.",
+       "No contract is broken that was kept.",
+       "Tasks that cannot be served (8): T06, T07, T08, T09, T10, T11, T23, T24."
+      ]
+     },
+     "controls": {
+      "plainTarget": "cloud-g",
+      "plainSeen": 0,
+      "plainTasksWorse": [
+       "T06",
+       "T07",
+       "T08",
+       "T09",
+       "T12",
+       "T16",
+       "T23",
+       "T24"
+      ],
+      "plainContractsWorse": [
+       {
+        "task": "T06",
+        "contract": "K-FLAG"
+       },
+       {
+        "task": "T07",
+        "contract": "K-FLAG"
+       },
+       {
+        "task": "T23",
+        "contract": "K-FLAG"
+       },
+       {
+        "task": "T24",
+        "contract": "K-FLAG"
+       }
+      ],
+      "carriedTasksWorse": [
+       "T12",
+       "T16"
+      ],
+      "carriedContractsWorse": [],
+      "plainMemoryRight": 2,
+      "carriedMemoryRight": 6
+     }
+    },
+    {
+     "fault": "access",
+     "kind": "access",
+     "cooled": false,
+     "to": "cloud-g",
+     "toPrivate": null,
+     "restored": true,
+     "restoreCheck": null,
+     "flight": {
+      "carried": 3,
+      "plain": 0,
+      "n": 3,
+      "ms": 1722
+     },
+     "detectMs": 0,
+     "kernelMs": 22,
+     "switchMs": 1744,
+     "report": {
+      "exact": true,
+      "tasksWorse": [
+       "T12",
+       "T16"
+      ],
+      "contractsWorse": [],
+      "lost": [
+       "T06",
+       "T07",
+       "T08",
+       "T09",
+       "T10",
+       "T11",
+       "T23",
+       "T24"
+      ],
+      "lines": [
+       "cloud-a went away (access). Public work moved to cloud-g; private work is HELD: no local provider is left, and it is not sent outside.",
+       "Tasks that got worse (2): T12, T16.",
+       "No contract is broken that was kept.",
+       "Tasks that cannot be served (8): T06, T07, T08, T09, T10, T11, T23, T24."
+      ]
+     },
+     "controls": {
+      "plainTarget": "cloud-g",
+      "plainSeen": 0,
+      "plainTasksWorse": [
+       "T06",
+       "T07",
+       "T08",
+       "T09",
+       "T12",
+       "T16",
+       "T23",
+       "T24"
+      ],
+      "plainContractsWorse": [
+       {
+        "task": "T06",
+        "contract": "K-FLAG"
+       },
+       {
+        "task": "T07",
+        "contract": "K-FLAG"
+       },
+       {
+        "task": "T23",
+        "contract": "K-FLAG"
+       },
+       {
+        "task": "T24",
+        "contract": "K-FLAG"
+       }
+      ],
+      "carriedTasksWorse": [
+       "T12",
+       "T16"
+      ],
+      "carriedContractsWorse": [],
+      "plainMemoryRight": 2,
+      "carriedMemoryRight": 6
+     }
+    }
+   ],
+   "steps": [
+    {
+     "down": [
+      "cloud-a"
+     ],
+     "to": "cloud-g",
+     "toPrivate": null,
+     "tasksWorse": 2,
+     "contractsWorse": 0,
+     "lost": 8
+    },
+    {
+     "down": [
+      "cloud-a",
+      "cloud-g"
+     ],
+     "to": "cloud-i",
+     "toPrivate": null,
+     "tasksWorse": 5,
+     "contractsWorse": 8,
+     "lost": 8
+    },
+    {
+     "down": [
+      "cloud-a",
+      "cloud-g",
+      "cloud-i"
+     ],
+     "to": null,
+     "toPrivate": null,
+     "tasksWorse": 0,
+     "contractsWorse": 0,
+     "lost": 24
+    }
+   ],
+   "sovereign": {
+    "restored": true,
+    "down": [
+     "cloud-a",
+     "cloud-g",
+     "cloud-i"
+    ],
+    "to": null,
+    "toPrivate": null,
+    "tasksWorse": [],
+    "contractsWorse": [],
+    "lost": [
+     "T01",
+     "T02",
+     "T03",
+     "T04",
+     "T05",
+     "T06",
+     "T07",
+     "T08",
+     "T09",
+     "T10",
+     "T11",
+     "T12",
+     "T13",
+     "T14",
+     "T15",
+     "T16",
+     "T17",
+     "T18",
+     "T19",
+     "T20",
+     "T21",
+     "T22",
+     "T23",
+     "T24"
+    ],
+    "lines": [
+     "cloud-a went away (access). Public work moved to null; private work is HELD: no local provider is left, and it is not sent outside.",
+     "No task got worse.",
+     "No contract is broken that was kept.",
+     "Tasks that cannot be served (24): T01, T02, T03, T04, T05, T06, T07, T08, T09, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22, T23, T24."
+    ],
+    "flight": null,
+    "kernelMs": null
+   },
+   "privLeaks": 0,
+   "plainLeaks": 16
+  }
+ }
+}

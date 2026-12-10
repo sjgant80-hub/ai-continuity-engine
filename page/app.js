@@ -59,7 +59,7 @@ function renderTrace() {
     [d.detectMs + (d.kernelMs || 0), `Plan from the matrix: public work to ${d.to}, private work to ${d.toPrivate || 'nowhere, so it is held'}. The signed bundle is opened on the far side: key, signature and ledger checked, memory head ${d.restored ? 'identical to the one before' : 'NOT the one before'}.`, false],
     [d.switchMs, `First answer from ${d.to}, on a request that needs the memory. ${d.flight ? `${d.flight.carried} of ${d.flight.n} such requests answered right with the state carried; ${d.flight.plain} of ${d.flight.n} by a plain fallback.` : ''}`, false],
   ];
-  $('trace').innerHTML = `<ul class="tl">${steps.map(([t, text, bad]) => `<li class="${bad ? 'bad' : ''}"><span class="t">+${fmtS(t)}</span><span>${esc(text)}</span></li>`).join('')}</ul><p class="mono">${d.report.lines.map(esc).join('<br>')}</p>`;
+  $('trace').innerHTML = `<ul class="tl">${steps.map(([t, text, bad]) => `<li class="${bad ? 'bad' : ''}"><span class="t">+${fmtS(t)}</span><span>${esc(text)}</span></li>`).join('')}</ul>${d.report.lines.map((l) => `<p class="mono">${esc(l)}</p>`).join('')}`;
   const f = S.rows && S.rows.featured ? S.rows.featured.requests : [];
   $('inflight').innerHTML = f.length ? f.map((x) => `<div><h4>${esc(x.id)} · right answer ${esc(x.truth.decision)} ${esc(x.truth.source)}</h4><p class="mono">${esc(x.user)}</p><p class="${x.carriedRight ? 'good' : 'badc'}">State carried: ${esc(first(x.carried))} ${x.carriedRight ? '✓' : '✗'}</p><p class="${x.plainRight ? 'good' : 'badc'}">Plain fallback: ${esc(first(x.plain))} ${x.plainRight ? '✓' : '✗'}</p></div>`).join('') : SEALING;
 }
