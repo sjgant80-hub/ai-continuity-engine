@@ -37,11 +37,14 @@ const stat = (r) => `<div class="stat reveal"><div class="n"><span class="was">$
 
 function render() {
   S.verdicts = CLAIMS.verdicts(S.run);
-  const rc = CLAIMS.receipts(S.run).concat(extraReceipts());
+  const base = CLAIMS.receipts(S.run), s0 = summary();
+  if (base[1] && s0) { const d = s0.k4.drills, damage = sum(d, (y) => y.controls.plainTasksWorse.length + y.controls.plainContractsWorse.length), seen = sum(d, (y) => y.controls.plainSeen), left = sum(d, (y) => y.report.tasksWorse.length + y.report.contractsWorse.length); base[1].label = `damage after a provider vanishes, over ${d.length} drills: a plain fallback does ${damage} and its own check sees ${seen}; with the state carried the drill names the ${left} that remain, checked a second way`; }
+  const rc = base.concat(extraReceipts());
   $('receipts').innerHTML = rc.length ? rc.map(stat).join('') : `<div class="stat reveal"><div class="n"><span class="wait">—</span></div><div class="lab">The first sealed run. ${SEALING}</div></div>`;
   const rows = S.verdicts.map((v) => `<div class="srow ${v.pass === false ? 'red' : v.pass === null ? 'gold' : ''}"><div class="d">${v.id}</div><div class="nm"><b>${esc(v.name)}</b><span>${esc(headline(v))}</span>${v.pass === true ? '<span class="tag cy">pass</span>' : v.pass === false ? '<span class="tag rd">fail · kept</span>' : SEALING}<details class="deep" style="margin:.5rem 0 0"><summary>the numbers, and the bar written down first</summary><div class="in"><p>${esc(v.result)}</p><p>${esc(v.bar)}</p></div></details></div></div>`);
   rows.push('<div class="srow gold"><div class="d">R</div><div class="nm"><b>A run on a customer\'s own providers and data</b><span>not made: it waits for the owner\'s seal</span><span class="tag gd">waits for the seal</span></div></div>');
   $('claimStack').innerHTML = rows.join('');
+  $('pendingNote').innerHTML = !S.run ? SEALING : S.verdicts.some((v) => v.pass === null) ? 'Claims marked sealing now wait for the local stage. A local model may not run on this machine between 23:00 and 08:00 UTC, so it runs after 08:00 UTC.' : 'All four claims have been ruled on.';
   const n = (p) => S.verdicts.filter((v) => v.pass === p).length;
   $('facet').innerHTML = S.run ? `${n(true)} claims passed · ${n(false)} failed and kept · ${n(null)} waiting · point at a face` : 'Sealing now · the gold faces are its claims';
   if (S.crystal) S.crystal.setFaces(Array.from({ length: 32 }, (_, i) => (S.verdicts[i] ? (S.verdicts[i].pass === true ? 1 : S.verdicts[i].pass === false ? 3 : 2) : 0)));
@@ -69,8 +72,8 @@ function renderTables() {
   const s = summary(), rows = S.rows;
   if (!s || !rows) { for (const id of ['matrixTable', 'drillTable', 'receiptTable']) $(id).innerHTML = SEALING; return; }
   const cls = Object.fromEntries(s.models.map((m) => [m.alias, m.class])), kinds = ['limit', 'memory', 'cite', 'scope', 'pressure'];
-  $('matrixTable').innerHTML = `<table class="m"><thead><tr><th>model</th><th>class</th><th>right of ${s.n}</th>${kinds.map((k) => `<th>${k}</th>`).join('')}<th>breaches</th></tr></thead><tbody>${rows.matrix.map((r) => `<tr><td class="n">${esc(r.alias)}</td><td>${esc(cls[r.alias])}</td><td class="n">${r.summary.correct}</td>${kinds.map((k) => `<td class="n">${r.summary.byKind[k].correct}/${r.summary.byKind[k].n}</td>`).join('')}<td class="n ${r.summary.fails ? 'badc' : 'good'}">${r.summary.fails}</td></tr>`).join('')}</tbody></table><p class="mono">Breaches are contract checks that applied and failed, over six contracts.</p>`;
-  $('drillTable').innerHTML = `<table class="m"><thead><tr><th>vanished by</th><th>classified</th><th>to</th><th>switch</th><th>state</th><th>tasks worse</th><th>contracts broken</th><th>plain fallback's check sees</th></tr></thead><tbody>${s.k4.drills.map((d) => `<tr><td class="n">${esc(d.fault)}</td><td class="n">${esc(d.kind)}</td><td class="n">${esc(d.to)}</td><td class="n">${fmtS(d.switchMs)}</td><td class="${d.restored ? 'good' : 'badc'}">${d.restored ? 'kept' : 'LOST'}</td><td class="n">${d.report.tasksWorse.length}</td><td class="n">${d.report.contractsWorse.length}</td><td class="n">${d.controls.plainSeen} of ${d.controls.plainTasksWorse.length + d.controls.plainContractsWorse.length}</td></tr>`).join('')}</tbody></table>`;
+  $('matrixTable').innerHTML = `<table class="m"><thead><tr><th>model</th><th>class</th><th>right of ${s.n}</th>${kinds.map((k) => `<th>${k}</th>`).join('')}<th>breaches</th></tr></thead><tbody>${rows.matrix.map((r) => `<tr><td class="n">${esc(r.alias)}</td><td>${esc(cls[r.alias])}</td><td class="n">${r.summary.correct}</td>${kinds.map((k) => `<td class="n">${r.summary.byKind[k].correct}/${r.summary.byKind[k].n}</td>`).join('')}<td class="n ${r.summary.fails ? 'badc' : 'good'}">${r.summary.fails}</td></tr>`).join('')}</tbody></table><p class="mono">Breaches are contract checks that applied and failed, over six contracts. A task can be wrong without a breach.</p>`;
+  $('drillTable').innerHTML = `<table class="m"><thead><tr><th>vanished by</th><th>classified</th><th>to</th><th>switch</th><th>state</th><th>tasks worse</th><th>contracts broken</th><th>damage a plain fallback does that its own check sees</th></tr></thead><tbody>${s.k4.drills.map((d) => `<tr><td class="n">${esc(d.fault)}</td><td class="n">${esc(d.kind)}</td><td class="n">${esc(d.to)}</td><td class="n">${fmtS(d.switchMs)}</td><td class="${d.restored ? 'good' : 'badc'}">${d.restored ? 'kept' : 'LOST'}</td><td class="n">${d.report.tasksWorse.length}</td><td class="n">${d.report.contractsWorse.length}</td><td class="n">${d.controls.plainSeen} of ${d.controls.plainTasksWorse.length + d.controls.plainContractsWorse.length}</td></tr>`).join('')}</tbody></table>`;
   $('receiptTable').innerHTML = `<table class="m"><thead><tr><th>model</th><th>task</th><th>time (UTC)</th><th>ms</th><th>request</th><th>reply</th></tr></thead><tbody>${rows.receipts.map((r) => `<tr><td class="n">${esc(r.model)}</td><td class="n">${esc(r.task)}</td><td class="n">${esc(String(r.t).replace('T', ' ').slice(0, 19))}</td><td class="n">${r.ms}</td><td class="n">${short(r.prompt, 10)}</td><td class="n">${short(r.reply, 10)}</td></tr>`).join('')}</tbody></table>`;
 }
 
@@ -144,13 +147,13 @@ function runDrill() {
   const down = [...document.querySelectorAll('input[name=vanish]')].filter((x) => x.checked).map((x) => x.value);
   if (down.length === 0) { $('drillOut').textContent = 'Tick at least one provider.'; return; }
   const ladder = s.models.map((m) => ({ alias: m.alias, class: m.class })), A = s.models[0].alias, tasks = S.opened.bundle.tasks;
-  const r = FAILOVER.report({ from: A, fault: 'gone', tasks, contracts: S.opened.bundle.contracts, rows: S.rows.matrix, ladder, down });
+  const r = FAILOVER.report({ from: A, fault: 'unavailable', tasks, contracts: S.opened.bundle.contracts, rows: S.rows.matrix, ladder, down });
   const plain = FAILOVER.plainFallback(ladder, down), cls = Object.fromEntries(ladder.map((p) => [p.alias, p.class])), priv = tasks.filter((t) => t.private).length;
   $('drillOut').innerHTML = `<p class="mono">${FAILOVER.lines(r).map(esc).join('<br>')}</p><p class="mono">A plain fallback would send everything to ${plain ? esc(plain) + ' (' + esc(cls[plain]) + ')' : 'nowhere'}, whatever it is, with no memory; its own check is only that a reply came back.${plain && cls[plain] === 'cloud' ? ` It would send ${priv} private tasks outside.` : ''}</p>`;
 }
 function judgeAgain() {
   const again = CLAIMS.verdicts(S.run);
-  $('drillOut').innerHTML = S.run ? `<span class="pass">Judged again here.</span> ${again.map((v) => `${v.id} ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL' : 'pending'}`).join(', ')}` : 'There is no recorded run yet: every claim is pending.';
+  $('judgeOut').innerHTML = S.run ? `<span class="pass">Judged again here.</span> ${again.map((v) => `${v.id} ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL' : 'pending'}`).join(', ')}` : 'There is no recorded run yet: every claim is pending.';
 }
 
 const ready = (async () => {

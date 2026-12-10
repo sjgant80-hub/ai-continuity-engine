@@ -18,7 +18,7 @@ export const KERNELS = [
   ['PROMPT', 'src/prompt.mjs'], ['MATRIX', 'src/matrix.mjs'], ['ROUTER_RULES', 'vendor/router/rules.mjs'], ['QUOTA', 'vendor/router/quota-law.mjs'], ['FAILOVER', 'src/failover.mjs'], ['CLAIMS', 'src/claims.mjs'],
 ];
 // what bake() writes into the page: these ids, and every data-bind
-export const BAKED = ['facet', 'receipts', 'claimStack', 'trace', 'inflight', 'matrixTable', 'drillTable', 'receiptTable', 'organStack', 'gateTable', 'vanishBoxes'];
+export const BAKED = ['facet', 'receipts', 'claimStack', 'trace', 'inflight', 'matrixTable', 'drillTable', 'receiptTable', 'organStack', 'gateTable', 'vanishBoxes', 'pendingNote'];
 const LF = (s) => s.split('\r\n').join('\n');
 const nsOf = (spec, from) => {
   const name = spec.split('/').pop();

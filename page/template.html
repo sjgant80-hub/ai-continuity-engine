@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI Continuity Engine</title>
-<meta name="description" content="A tested disaster-recovery plan for the AI your operation runs on. When a provider vanishes it switches, carries the memory and rules across, and names exactly which tasks and contracts got worse. Every number is a sealed receipt you can re-derive in your browser.">
+<meta name="description" content="A tested disaster-recovery plan for the AI your operation runs on. When a provider vanishes it switches, carries the memory and rules across, and names exactly which tasks and contracts got worse. Every number links to a recorded run, which CI re-makes from a tape of replies with no model.">
 <meta name="theme-color" content="#02070c">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
@@ -53,7 +53,9 @@ details.deep p,details.deep li{color:#aebecb;line-height:1.55;margin:.5rem 0}
 <section class="pad" id="result">
   <div class="wrap">
     <p class="kline reveal">The result</p>
-    <h2 class="claim reveal">Four sealed claims. <b>Every number re-derived here.</b></h2>
+    <h2 class="claim reveal">Four claims, <b>sealed before the run.</b></h2>
+    <p class="sub2 reveal">Each card reads: what a plain approach does, then what this does. Sealed means the bars, the controls and the code were frozen by hash in a commit pushed before any run.</p>
+    <p class="sub2 reveal">The files are <a href="SEAL.json">SEAL.json</a> and <a href="CLAIMS.md">CLAIMS.md</a>. This page rules on the recorded run with the same gated code, and CI re-makes the run from the tape.</p>
     <div class="stats" id="receipts">Sealing now.</div>
   </div>
 </section>
@@ -62,6 +64,7 @@ details.deep p,details.deep li{color:#aebecb;line-height:1.55;margin:.5rem 0}
   <div class="wrap">
     <p class="kline reveal">The claims, written down first</p>
     <h2 class="claim reveal">The pass marks were fixed <b>before the run.</b></h2>
+    <p class="sub2 reveal" id="pendingNote">Sealing now.</p>
     <div class="stack reveal" id="claimStack">Sealing now.</div>
   </div>
 </section>
@@ -85,10 +88,11 @@ details.deep p,details.deep li{color:#aebecb;line-height:1.55;margin:.5rem 0}
     <p class="kline reveal">How it works · traced from the real drill</p>
     <h2 class="claim reveal">One provider vanished. <b>This is what happened, second by second.</b></h2>
     <div class="reveal" id="trace">Sealing now.</div>
+    <p class="sub2 reveal">Got worse means served, and now wrong or breaking a contract. Cannot be served means private tasks held because no local provider was in the run: the engine will not send them outside.</p>
     <div class="cols reveal" id="inflight">Sealing now.</div>
     <details class="deep"><summary>The capability matrix: the same 24 tasks on every model</summary><div class="in"><div class="cut" id="matrixTable">Sealing now.</div></div></details>
     <details class="deep"><summary>The four ways a provider vanished, and the report for each</summary><div class="in"><div class="cut" id="drillTable">Sealing now.</div></div></details>
-    <details class="deep"><summary>Every dated receipt</summary><div class="in"><p>One line per reply: which model, which task, when, how long, and the hash of the exact request and of the reply. The tape they come from is <a href="data/tape.json">data/tape.json</a>; what happened while it was made is in <a href="data/RUNLOG.md">data/RUNLOG.md</a>.</p><div class="cut" id="receiptTable">Sealing now.</div></div></details>
+    <details class="deep"><summary>Every dated receipt</summary><div class="in"><p>One line per reply: which model, which task, when, how long, and the hash of the exact request and of the reply. Two tasks can get identical replies (same decision, same policy, same one-line reason) while their request hashes differ. The tape they come from is <a href="data/tape.json">data/tape.json</a>; what happened while it was made is in <a href="data/RUNLOG.md">data/RUNLOG.md</a>.</p><div class="cut" id="receiptTable">Sealing now.</div></div></details>
   </div>
 </section>
 
@@ -102,6 +106,7 @@ details.deep p,details.deep li{color:#aebecb;line-height:1.55;margin:.5rem 0}
       <div class="ctl"><select id="editField" aria-label="Which field"><option value="0">a contract: the refund limit</option><option value="1">a tool permission: the refund limit</option><option value="2">the agent's instructions</option><option value="3">a business rule's text</option><option value="4">a task's expected answer</option><option value="5">the benchmark's accuracy floor</option><option value="6">a memory row's value</option><option value="7">a hash in the memory ledger</option></select>
       <select id="editHow" aria-label="How"><option value="change">change it</option><option value="delete">delete it</option><option value="add">add a field beside it</option></select></div>
       <div class="ctl"><button id="editNaive" class="btn primary" type="button">Edit, leave the hash</button><button id="editRehash" class="btn ghost" type="button">Edit, redo the hash</button><button id="editResign" class="btn ghost" type="button">Edit, redo the hash, sign again with my own key</button><button id="editVerify" class="btn ghost" type="button">Verify the untouched file</button></div>
+      <p class="sub2">Expect REFUSED each time, with the check that refused it. The anchor is the key id pinned outside the file; the third button shows why it matters.</p>
       <p class="out" id="editOut" aria-live="polite">Press a button.</p></div>
 
     <div class="glass reveal" style="text-align:left"><h3>2 · Rule on a reply</h3>
@@ -117,14 +122,16 @@ REASON: write your own</textarea></div>
     <div class="glass reveal" style="text-align:left"><h3>3 · Make providers vanish</h3>
       <div class="ck" id="vanishBoxes">Loading the providers.</div>
       <div class="ctl"><button id="runDrill" class="btn primary" type="button">Run the drill</button><button id="judgeAgain" class="btn ghost" type="button">Judge the four claims again</button></div>
-      <div class="cut" id="drillOut" aria-live="polite">Tick the providers that vanish, then press the button.</div></div>
+      <div class="cut" id="drillOut" aria-live="polite">Tick the providers that vanish, then press the button.</div>
+      <p class="out" id="judgeOut" aria-live="polite">The second button rules on the recorded run again, here, with the gated claims code.</p></div>
 
     <details class="honest reveal"><summary>What this does — and doesn't — claim</summary><div class="in">
       <p><b>The failure is simulated.</b> No provider was switched off. The engine was handed the answer a caller would see, and reacted. The destination's replies, the timings, the restore and every check are real.</p>
       <p><b>The tasks are made up and small.</b> Twenty-four tasks of an invented refunds desk. Strong models score alike on them; the gap shows when the destination is weaker.</p>
       <p><b>No real customer, no real account.</b> A run on a customer's own providers or data waits for Simon Gant's seal. Only made-up tasks left this machine.</p>
       <p><b>Only free tiers and local models.</b> The cloud replies came from free-tier services under their own terms, the local ones from models on one laptop. No paid model was called, and no model name is published: they appear as cloud-a, local-b and so on.</p>
-      <p><b>The signature is not a standard one.</b> It is a textbook hash-based scheme, and the demo key is public. A deployment holds its own key and swaps in a standard scheme.</p>
+      <p><b>The signature is not a standard one.</b> It is a textbook hash-based scheme, and the demo key is public so anyone can re-run it. One key signs one file. A deployment generates and holds its own key, uses a new one for each version, and swaps in a standard scheme.</p>
+      <p><b>The plain fallback is a stand-in.</b> It was built for the control: it re-sends the request and checks only that a reply came back. A real gateway may do more; check yours, on your tasks.</p>
       <p><b>Nothing here makes anyone compliant.</b> The page says what texts ask for and what this produces as evidence. It does not certify a plan.</p></div></details>
   </div>
 </section>
@@ -148,7 +155,7 @@ REASON: write your own</textarea></div>
       <div><h4>CIO</h4><p>One signed file defines the operation, independent of any provider. Swapping a supplier becomes a tested change, not a re-platforming. The matrix tells you in advance what each alternative can and cannot do.</p></div>
       <div><h4>CISO</h4><p>The bundle is tamper-evident against a key you hold outside it. The contract checker is a pure function: it can rule on any reply, in the test suite or on live traffic you wire it to. This build wires it to the suite only. Private work is held, never sent outside your boundary, when no local provider is left.</p></div>
       <div><h4>Resilience lead</h4><p>A drill you can repeat, with a report: what moved, how long it took, whether the state came with it, what got worse. Reports are dated evidence for exit and recovery testing.</p></div>
-      <div><h4>Procurement</h4><p>MIT licence, no licence fee for the software. Support, service levels and liability are agreed per deployment in its agreement. The bundle is plain JSON you own; nothing locks you to this engine either.</p></div>
+      <div><h4>Procurement</h4><p>MIT licence, no licence fee for the software. Supplier: AI Native Solutions; built by Kar, the estate's builder. Support, service levels and liability are agreed per deployment, and no company number or terms are on this page. The bundle is plain JSON you own, in formats documented by the source here.</p></div>
     </div></div></details>
 
     <details class="deep"><summary>Where it fits the continuity duties you already have (texts read 9 December 2026)</summary><div class="in">
@@ -156,7 +163,7 @@ REASON: write your own</textarea></div>
       <p><b>EU NIS2, Directive (EU) 2022/2555.</b> Article 21(2)(c) lists business continuity, "such as backup management and disaster recovery", and (d) supply chain security among the minimum measures. Source: <a href="https://eur-lex.europa.eu/eli/dir/2022/2555/oj">EUR-Lex</a>.</p>
       <p><b>Bank of England PRA.</b> SS1/21, operational resilience and impact tolerances for important business services, published 11 March 2022 and effective 31 March 2022 on the page read. SS2/21, outsourcing and third party risk management, has a chapter titled "Business continuity and exit plans". Only the pages' own headings were read, not the chapters. Sources: <a href="https://www.bankofengland.co.uk/prudential-regulation/publication/2021/march/operational-resilience-impact-tolerances-for-important-business-services-ss">SS1/21</a>, <a href="https://www.bankofengland.co.uk/prudential-regulation/publication/2021/march/outsourcing-and-third-party-risk-management-ss">SS2/21</a>.</p>
       <p><b>NIST SP 800-34 Rev. 1</b>, Contingency Planning Guide for Federal Information Systems, published May 2010. The abstract was read, not the chapters on testing. Source: <a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final">NIST</a>.</p>
-      <p><b>What this means, and does not.</b> These texts ask for continuity and exit plans that are tested. This engine produces test evidence for one layer of such a plan: the supply of AI models. It does not make anyone compliant, it does not cover your other suppliers, and your counsel should read the texts, not this summary. Some pages were read through a helper that could not open every passage.</p></div></details>
+      <p><b>What this means, and does not.</b> These texts ask for continuity and exit plans that are tested. This engine produces test evidence for one layer of such a plan: the supply of AI models. These texts apply to different entities in different places, and yours may be none of them. It does not make anyone compliant, it does not cover your other suppliers, and your counsel should read the texts, not this summary. Some pages were read through a helper that could not open every passage.</p></div></details>
 
     <details class="deep"><summary>Roll-out, step by step</summary><div class="in"><ol class="steps">
       <li>Pick one operation that an AI already runs. Write its bundle: the agent definitions, rules, tool permissions, memory, task specifications and contracts.</li>
@@ -169,7 +176,7 @@ REASON: write your own</textarea></div>
 
     <details class="deep"><summary>Data sovereignty</summary><div class="in">
       <p>The engine is plain files and pure code. It runs on your machine, or in a browser tab, and sends nothing to us. The only calls that left this machine for this page were made-up tasks to free-tier cloud services, with a header that marks them public.</p>
-      <p>For real work, point the same runner at endpoints you choose: in your region, in your tenancy, or on your own hardware. A task marked private is only ever routed to a local provider. If none is left it is held and reported, not answered elsewhere. The rule comes from the router the estate already runs, copied byte for byte.</p></div></details>
+      <p>The free tiers used here keep their own terms and locations, which this page does not vouch for. For real work, point the same runner at endpoints you choose: in your region, in your tenancy, or on your own hardware. A task marked private is only ever routed to a local provider. If none is left it is held and reported, not answered elsewhere. The rule comes from the router the estate already runs, copied byte for byte.</p></div></details>
 
     <details class="deep"><summary>Risks, answered straight</summary><div class="in">
       <p><b>"Your suite is small and easy."</b> It is: 24 tasks, and strong models score alike. That is why a customer writes their own. What the page proves is the method, not your numbers.</p>
@@ -190,7 +197,8 @@ REASON: write your own</textarea></div>
 
     <details class="deep"><summary>Words used on this page</summary><div class="in">
       <p><b>Bundle:</b> the one signed file that defines the operation. <b>Contract:</b> a rule a program can check on any reply. <b>Ledger:</b> the hash-chained history of what the agent remembers. <b>Anchor:</b> the signing key's id, kept outside the file.</p>
-      <p><b>Plain fallback:</b> re-send the request to the next provider and check that a reply came back. <b>Degradation:</b> a task that was right and is now wrong, or a contract that was kept and is now broken. <b>Drift:</b> the same model giving different results on a later date.</p></div></details>
+      <p><b>Plain fallback:</b> re-send the request to the next provider and check that a reply came back. <b>Degradation:</b> a task that was right and is now wrong, or a contract that was kept and is now broken. <b>Drift:</b> the same model giving different results on a later date.</p>
+      <p><b>Breach:</b> a contract check that applied and failed. A task can be wrong without a breach, for example by citing a real but wrong policy. <b>Mutant:</b> a deliberate small breakage of the code; a clean gate means a test fails on every one.</p></div></details>
   </div>
 </section>
 
