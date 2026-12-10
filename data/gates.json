@@ -1,0 +1,94 @@
+{
+ "witness": "v0.7",
+ "total": 427,
+ "killed": 427,
+ "clean": true,
+ "files": {
+  "src/hash.mjs": {
+   "total": 17,
+   "killed": 17,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/wots.mjs": {
+   "total": 12,
+   "killed": 12,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/answer.mjs": {
+   "total": 13,
+   "killed": 13,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/contracts.mjs": {
+   "total": 43,
+   "killed": 43,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/synth.mjs": {
+   "total": 21,
+   "killed": 21,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/edit.mjs": {
+   "total": 15,
+   "killed": 15,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/prompt.mjs": {
+   "total": 3,
+   "killed": 3,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/bundle.mjs": {
+   "total": 44,
+   "killed": 44,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/matrix.mjs": {
+   "total": 33,
+   "killed": 33,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/failover.mjs": {
+   "total": 24,
+   "killed": 24,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/run.mjs": {
+   "total": 85,
+   "killed": 85,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/claims.mjs": {
+   "total": 114,
+   "killed": 114,
+   "ignored": 0,
+   "clean": true
+  },
+  "genome/cell.mjs": {
+   "total": 3,
+   "killed": 3,
+   "ignored": 0,
+   "clean": true
+  }
+ },
+ "nothingToMutate": {
+  "genome/io.mjs, judge.mjs, lane.mjs, health.mjs, tombstone.mjs": "the estate genome's hook template, byte for byte; gated in estate-genome",
+  "vendor/house/**": "the house kit and its ship gate, byte for byte; gated in house-standard",
+  "vendor/light/sha256.mjs": "the pure SHA-256 of LIGHT (pinned by SHA-256 in vendor/light/SOURCE.json, held by test/vendor.test.mjs), byte for byte; gated in konomi-tongue. Its dictionary is not vendored.",
+  "src/learned-checkpoint.mjs, vendor/organs/**": "the learned-state ledger and the roll engine it stands on, byte for byte (pinned in vendor/PROVENANCE.json); gated in git-revert-for-ai (394/394 over 8 files, learned-checkpoint 112)",
+  "vendor/router/**": "the rotation law of kar-router and its fail-closed privacy rule, byte for byte (pinned in vendor/PROVENANCE.json); pure functions with no key, address or file read (held by test/vendor.test.mjs); gated in kar-router, a private repository",
+  "scripts/run.mjs, scripts/make-page.mjs, scripts/serve.mjs": "glue that reaches models and files; its pure parts are src/run.mjs, gated here, and a run is re-made from the tape by node scripts/run.mjs --check in CI"
+ }
+}

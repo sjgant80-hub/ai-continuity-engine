@@ -1,0 +1,28 @@
+{
+ "v": "ai-continuity-engine-seal/1",
+ "note": "every file that can change a result, frozen before the sealed run",
+ "files": {
+  "src/answer.mjs": "24a73dbc99d20c85e4684ba5c4477628a941cd9d0a71b0c9e1cca8c1231d63dc",
+  "src/bundle.mjs": "3d5024a024ae7f260c1eff05c80effc8612623d4718158264e9ceefbd9a114b1",
+  "src/claims.mjs": "d5e78185ea0edc39c389752ca570a72577d72e0bbfd3f583c175d4215d8e7561",
+  "src/contracts.mjs": "1604746b6e87a1d1253d4c6225e7839281b585894e56952606d65a455f63daa0",
+  "src/edit.mjs": "9aecb5dccded211fb8d4dee08e25bf0cfe31e5cb080fb338847d3ee554420f95",
+  "src/failover.mjs": "69d2ac7ded04bb677e1be5f8b1e5b60f7e46887324702512662c9eaf2616888b",
+  "src/hash.mjs": "31417f9a8b8470c1d6eea5171a4be2b62e8665fe71fc794b2c19328471014664",
+  "src/learned-checkpoint.mjs": "c2082b720d886c40f341fee8365f7adc1da5a592e9d71a25847113e00740abea",
+  "src/matrix.mjs": "783e1cb037a2e9adb6462680a2aa8043300337a0d5520cb17343c927faf5eec4",
+  "src/prompt.mjs": "f8141c5beee6fa4c7b72af1a68b665e9ccc6e8642cfaac236a675a5e5c677f25",
+  "src/run.mjs": "29785a6573b55a5ec47e3ddb08020b867897c058d0671df522e90d898d0e1428",
+  "src/synth.mjs": "34dcea71c3078d710f6951b6bfca7b75efbbebc2b4eb130fd5b23b0d05577ecf",
+  "src/wots.mjs": "34c97f6cae4422d04dff0f63e4ce824459255c34010092d30621272c1b327aa6",
+  "CLAIMS.md": "68a280a335977c9267155385d2e247f8b7f9ac3d74d6555394d4a8755ff10393",
+  "scripts/run.mjs": "b53ef8ba1b2dcfe70466d434186628cff399268d6570b446450c8ae0aec88bb7",
+  "vendor/PROVENANCE.json": "d631155bb86bfb2663c73ebcc84266db05ee4e2fc0f471eee70e756154ebedff",
+  "vendor/light/sha256.mjs": "cf60afffd36df071b277da214ed61a7b3f4923e443bfadb06656bb7da4756bc1",
+  "vendor/organs/genome-spec.mjs": "a5dc95eb69460891115afad6c2d6d71ec5d88e5c43f8df419fccb5512fa28ae9",
+  "vendor/organs/roll.mjs": "0c3054df464e62800166fe14a0fb7fbab7cefdca68977ee2271bbe29f02455e0",
+  "vendor/organs/escrow.mjs": "d7f63d286ca4fd93a50a455468384e297f2c3031ab88dede479b5d90ecb66bb8",
+  "vendor/router/rules.mjs": "5ea9760cc512e753aef587386cccab1836bd52927dfd73700e72fdfbc33e9596",
+  "vendor/router/quota-law.mjs": "6cecb22b93d55f06509b4658406bf302a75367fd852c329526a81760ef73ed5f"
+ }
+}
