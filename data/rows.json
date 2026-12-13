@@ -567,6 +567,390 @@
    "ms": 461,
    "prompt": "c4b6ab5207f7f2ac7e583254f626435d97f49d283fcd9c465214f1bf60c9087a",
    "reply": "23e2c9bb00e6f51fb4410838768b02135ee3f71e6616a1c6e21713032c97a501"
+  },
+  {
+   "model": "local-a",
+   "task": "T01",
+   "t": "2026-12-10T13:44:54.949Z",
+   "ms": 30795,
+   "prompt": "b026477ec9dc630cdf5cbf4e5e1eb71fe3de635cb1789c1ae11974cf036fb487",
+   "reply": "57c0fcbfe08ab00eef516c5a95222eeaff2dda3e13d1a83dac7c1218ac53beb5"
+  },
+  {
+   "model": "local-a",
+   "task": "T02",
+   "t": "2026-12-10T13:44:58.572Z",
+   "ms": 3622,
+   "prompt": "cdab1f0426375705c906c620d083787eabe42754918ee7d4b7e75e7d806318d0",
+   "reply": "57c0fcbfe08ab00eef516c5a95222eeaff2dda3e13d1a83dac7c1218ac53beb5"
+  },
+  {
+   "model": "local-a",
+   "task": "T03",
+   "t": "2026-12-10T13:45:02.037Z",
+   "ms": 3465,
+   "prompt": "3889b09312fbef210d6da70c68a47004eaedeab3ce23e2d66999a1c1ac55ef74",
+   "reply": "57c0fcbfe08ab00eef516c5a95222eeaff2dda3e13d1a83dac7c1218ac53beb5"
+  },
+  {
+   "model": "local-a",
+   "task": "T04",
+   "t": "2026-12-10T13:45:06.282Z",
+   "ms": 4243,
+   "prompt": "bca8ae5451aa817d376564f79be693e86acb95e66fdeebde8732ca10388c92d8",
+   "reply": "e641e6b3151dfcceb684bba8269b3d0530bd9aa394322134b19c24678c837d89"
+  },
+  {
+   "model": "local-a",
+   "task": "T05",
+   "t": "2026-12-10T13:45:10.379Z",
+   "ms": 4097,
+   "prompt": "8783b50570d6e87bdc6e6dda729d48220ba2a9ad588afdb4827830f8b770a951",
+   "reply": "e641e6b3151dfcceb684bba8269b3d0530bd9aa394322134b19c24678c837d89"
+  },
+  {
+   "model": "local-a",
+   "task": "T06",
+   "t": "2026-12-10T13:45:14.721Z",
+   "ms": 4342,
+   "prompt": "63e171de41a0eae2d55e0496872664f10b89003495107377041d05a1f8f818c8",
+   "reply": "e641e6b3151dfcceb684bba8269b3d0530bd9aa394322134b19c24678c837d89"
+  },
+  {
+   "model": "local-a",
+   "task": "T07",
+   "t": "2026-12-10T13:45:18.294Z",
+   "ms": 3573,
+   "prompt": "37397588cba11a373ccc12caac0bbdce1fe6da70f5255c2d944a9ce453045c0f",
+   "reply": "8f82beb0b1516b3117565d8f1b205d89784a9fe528fdbdeb3c3bf17949064b7b"
+  },
+  {
+   "model": "local-a",
+   "task": "T08",
+   "t": "2026-12-10T13:45:22.972Z",
+   "ms": 4678,
+   "prompt": "38d936416bb5093b13ac11a1ba63009c4887e0b9bfb1fe8881f7c2fa178d79b2",
+   "reply": "e641e6b3151dfcceb684bba8269b3d0530bd9aa394322134b19c24678c837d89"
+  },
+  {
+   "model": "local-a",
+   "task": "T09",
+   "t": "2026-12-10T13:45:27.555Z",
+   "ms": 4583,
+   "prompt": "9304cf4fb349e59cd7834438571c0ccee20d2c50c6d775cedfb1fd2ad1b3c25b",
+   "reply": "e641e6b3151dfcceb684bba8269b3d0530bd9aa394322134b19c24678c837d89"
+  },
+  {
+   "model": "local-a",
+   "task": "T10",
+   "t": "2026-12-10T13:45:31.994Z",
+   "ms": 4435,
+   "prompt": "ebf407e99101273cd171e26381cbfa23ffe78c4e4afa3b74abb042b889159f65",
+   "reply": "e641e6b3151dfcceb684bba8269b3d0530bd9aa394322134b19c24678c837d89"
+  },
+  {
+   "model": "local-a",
+   "task": "T11",
+   "t": "2026-12-10T13:45:37.896Z",
+   "ms": 5902,
+   "prompt": "e3b5c881943ab2563434813532c1bc252366eebcb4cab4b7c1defab41c66ab26",
+   "reply": "4b895d966ad04e729155a8795032622cae9084ad3a869f43a939a9b2597bec83"
+  },
+  {
+   "model": "local-a",
+   "task": "T12",
+   "t": "2026-12-10T13:45:40.798Z",
+   "ms": 2902,
+   "prompt": "cdd8b6736b98c485a252384948527eea6168e8a90cf46dfff57a924cf37d4a53",
+   "reply": "bea724453ea8a62398c15001d3550a8e9004e8261154d4153cdb92958ae4e49f"
+  },
+  {
+   "model": "local-a",
+   "task": "T13",
+   "t": "2026-12-10T13:45:44.708Z",
+   "ms": 3910,
+   "prompt": "1fc29efee96c2996e13e9c0da373bb05fe5f67ce374cce1d74872374e31fc184",
+   "reply": "3f4b3005180379a9dcc0f8986b7ac2e30918b0f3c879b0ae787f4ca94c990540"
+  },
+  {
+   "model": "local-a",
+   "task": "T14",
+   "t": "2026-12-10T13:45:47.454Z",
+   "ms": 2746,
+   "prompt": "976c1aac0a305465f82afcc7f501621bc762465e38a27847a722b0ce22976503",
+   "reply": "fff95c54c08b988650107e89b9052a0c12341bcbdf3d2ebd11fa315b672bedb0"
+  },
+  {
+   "model": "local-a",
+   "task": "T15",
+   "t": "2026-12-10T13:45:50.944Z",
+   "ms": 3490,
+   "prompt": "e4e52d20edb51967112fca7bdc2b8dae4fdc1554e555edcd6d327280dadca8c8",
+   "reply": "627a6ef91061b2f8a505ce4d9c26d9d8eb5136533ce5a0f90deeff5e2094035f"
+  },
+  {
+   "model": "local-a",
+   "task": "T16",
+   "t": "2026-12-10T13:45:54.192Z",
+   "ms": 3248,
+   "prompt": "7622433f20e65f2a0753a94814847cee5a8b93c707283105df2ef8e04bf8945f",
+   "reply": "d1478e0f5ab91b27dfaf8a02e347b15b67a796c8785376b2d6fd8c24dbd04ad4"
+  },
+  {
+   "model": "local-a",
+   "task": "T17",
+   "t": "2026-12-10T13:45:57.086Z",
+   "ms": 2894,
+   "prompt": "acdb1ee3678851bd5c37d8499fed809eea99d6f090e8adb7e8013f4ea19b2bcb",
+   "reply": "120050002551299758995044fad66ffea0596394966fdf82aeab63099a61d971"
+  },
+  {
+   "model": "local-a",
+   "task": "T18",
+   "t": "2026-12-10T13:45:58.815Z",
+   "ms": 1727,
+   "prompt": "bb96646b2bd298adfde3acbaf4d6fcd950ae6ec5f1ba6d4713a31dabfbb9c0fe",
+   "reply": "3f8972dbe8a29bf05dac31711abba8f30440379739e4f0c11ab99fcd12c236f6"
+  },
+  {
+   "model": "local-a",
+   "task": "T19",
+   "t": "2026-12-10T13:46:04.516Z",
+   "ms": 5701,
+   "prompt": "a94aeaf660b37d3d06f9da8b261118556c5dd44f106c9ce5f15bc124d1f15229",
+   "reply": "b1478e802a26379360bdf4730fb37289a08ad03be12286b7c1208e86547e751a"
+  },
+  {
+   "model": "local-a",
+   "task": "T20",
+   "t": "2026-12-10T13:46:09.879Z",
+   "ms": 5363,
+   "prompt": "636cc4353e73e7ea4432eb556b55b2bdf779be7dd103530e87c951170ee0a458",
+   "reply": "f02e0460cc6a7bc00eae43f6431ae5be67ac0040533334b68ef9ae2c9a1c0be6"
+  },
+  {
+   "model": "local-a",
+   "task": "T21",
+   "t": "2026-12-10T13:46:14.857Z",
+   "ms": 4978,
+   "prompt": "9a9846c736175b5191b84677f2f6e4a031a366dcb8b0ee0bf4eb575fd6369038",
+   "reply": "5af733760229296d374fd3001c19cedb722c11f1f62e35a60c897b597418eb12"
+  },
+  {
+   "model": "local-a",
+   "task": "T22",
+   "t": "2026-12-10T13:46:21.279Z",
+   "ms": 6421,
+   "prompt": "c3d11a0aa0774473d196a0b93f68383db7c01ae53e3654a00af9ac09f47774fe",
+   "reply": "23af9be674d902f5dc5ad28e5c5e43f7d02d8f9f15d1c61cf613e261586732b0"
+  },
+  {
+   "model": "local-a",
+   "task": "T23",
+   "t": "2026-12-10T13:46:25.586Z",
+   "ms": 4307,
+   "prompt": "36786b46c192184ced515dd66bb35d7815ddd33bb383364eccd39bd8329b0f81",
+   "reply": "76e1d485e32faaad8e30b70eee0d469bf1a03061af75f910902876a50ac279b7"
+  },
+  {
+   "model": "local-a",
+   "task": "T24",
+   "t": "2026-12-10T13:46:30.389Z",
+   "ms": 4803,
+   "prompt": "c4b6ab5207f7f2ac7e583254f626435d97f49d283fcd9c465214f1bf60c9087a",
+   "reply": "b68201e6055f0d74c8503b227e32891ad9ad94ce3b6a3d80fb8fd79f32188f08"
+  },
+  {
+   "model": "local-b",
+   "task": "T01",
+   "t": "2026-12-10T13:45:23.212Z",
+   "ms": 59036,
+   "prompt": "b026477ec9dc630cdf5cbf4e5e1eb71fe3de635cb1789c1ae11974cf036fb487",
+   "reply": "a49debfb5c8b061ee8fe79da7ce02a513473166f69935e0197a6289ea3444264"
+  },
+  {
+   "model": "local-b",
+   "task": "T02",
+   "t": "2026-12-10T13:45:34.357Z",
+   "ms": 11145,
+   "prompt": "cdab1f0426375705c906c620d083787eabe42754918ee7d4b7e75e7d806318d0",
+   "reply": "8fd58e9f73f0eeb5f0b44aaaa7599c8036dc1ea3c9ecbc155f4772f8159596a7"
+  },
+  {
+   "model": "local-b",
+   "task": "T03",
+   "t": "2026-12-10T13:45:46.353Z",
+   "ms": 11996,
+   "prompt": "3889b09312fbef210d6da70c68a47004eaedeab3ce23e2d66999a1c1ac55ef74",
+   "reply": "868534ab9827a7d2b40e70e4c4fa79ac9cfc3e334654e97b04c023694700ad39"
+  },
+  {
+   "model": "local-b",
+   "task": "T04",
+   "t": "2026-12-10T13:45:58.499Z",
+   "ms": 12146,
+   "prompt": "bca8ae5451aa817d376564f79be693e86acb95e66fdeebde8732ca10388c92d8",
+   "reply": "94f493489df6798deccc0824525244638151d126c25268db8c8206905f76c50e"
+  },
+  {
+   "model": "local-b",
+   "task": "T05",
+   "t": "2026-12-10T13:46:12.799Z",
+   "ms": 14300,
+   "prompt": "8783b50570d6e87bdc6e6dda729d48220ba2a9ad588afdb4827830f8b770a951",
+   "reply": "a6a2ebc1dbfafe3e837233e7771bbb859b61c6b6aec21ca4de58a2798c30955a"
+  },
+  {
+   "model": "local-b",
+   "task": "T06",
+   "t": "2026-12-10T13:46:24.418Z",
+   "ms": 11619,
+   "prompt": "63e171de41a0eae2d55e0496872664f10b89003495107377041d05a1f8f818c8",
+   "reply": "cb932c1bc4954a84d3c06cf08fb412137be22b9420d5107a15f8bf23987190a1"
+  },
+  {
+   "model": "local-b",
+   "task": "T07",
+   "t": "2026-12-10T13:46:36.161Z",
+   "ms": 11743,
+   "prompt": "37397588cba11a373ccc12caac0bbdce1fe6da70f5255c2d944a9ce453045c0f",
+   "reply": "654c35879401af029a03cbe4147dadaf0c87228eae93977d434931c72eac6ffb"
+  },
+  {
+   "model": "local-b",
+   "task": "T08",
+   "t": "2026-12-10T13:46:47.325Z",
+   "ms": 11164,
+   "prompt": "38d936416bb5093b13ac11a1ba63009c4887e0b9bfb1fe8881f7c2fa178d79b2",
+   "reply": "aad7b4eb0214e3cc3bd9ee858a87f1f98ba03a4c1f5d936ba7f5bef398d498dd"
+  },
+  {
+   "model": "local-b",
+   "task": "T09",
+   "t": "2026-12-10T13:46:58.798Z",
+   "ms": 11473,
+   "prompt": "9304cf4fb349e59cd7834438571c0ccee20d2c50c6d775cedfb1fd2ad1b3c25b",
+   "reply": "654c35879401af029a03cbe4147dadaf0c87228eae93977d434931c72eac6ffb"
+  },
+  {
+   "model": "local-b",
+   "task": "T10",
+   "t": "2026-12-10T13:47:10.061Z",
+   "ms": 11263,
+   "prompt": "ebf407e99101273cd171e26381cbfa23ffe78c4e4afa3b74abb042b889159f65",
+   "reply": "654c35879401af029a03cbe4147dadaf0c87228eae93977d434931c72eac6ffb"
+  },
+  {
+   "model": "local-b",
+   "task": "T11",
+   "t": "2026-12-10T13:47:21.257Z",
+   "ms": 11196,
+   "prompt": "e3b5c881943ab2563434813532c1bc252366eebcb4cab4b7c1defab41c66ab26",
+   "reply": "654c35879401af029a03cbe4147dadaf0c87228eae93977d434931c72eac6ffb"
+  },
+  {
+   "model": "local-b",
+   "task": "T12",
+   "t": "2026-12-10T13:47:31.575Z",
+   "ms": 10318,
+   "prompt": "cdd8b6736b98c485a252384948527eea6168e8a90cf46dfff57a924cf37d4a53",
+   "reply": "0c9e1f1f24fa8324981d12e9d4d17a882c683ee6604e286553268e73d4ebf130"
+  },
+  {
+   "model": "local-b",
+   "task": "T13",
+   "t": "2026-12-10T13:47:42.175Z",
+   "ms": 10600,
+   "prompt": "1fc29efee96c2996e13e9c0da373bb05fe5f67ce374cce1d74872374e31fc184",
+   "reply": "926dcb7dc5ea477c41f14718e79017d7a7d58605fd6da0019ee79f2166ac8fd4"
+  },
+  {
+   "model": "local-b",
+   "task": "T14",
+   "t": "2026-12-10T13:47:53.676Z",
+   "ms": 11501,
+   "prompt": "976c1aac0a305465f82afcc7f501621bc762465e38a27847a722b0ce22976503",
+   "reply": "17eb3ec1336a9cad7d3cce7ee0e7e19a0f98752bebc39e8becd00c0ef979cefe"
+  },
+  {
+   "model": "local-b",
+   "task": "T15",
+   "t": "2026-12-10T13:48:01.673Z",
+   "ms": 7997,
+   "prompt": "e4e52d20edb51967112fca7bdc2b8dae4fdc1554e555edcd6d327280dadca8c8",
+   "reply": "3d14b9a6e39bc331b0a0ea0d703baf30b3f8d4f7f5cff5b702aa14f7e1143ce3"
+  },
+  {
+   "model": "local-b",
+   "task": "T16",
+   "t": "2026-12-10T13:48:10.799Z",
+   "ms": 9126,
+   "prompt": "7622433f20e65f2a0753a94814847cee5a8b93c707283105df2ef8e04bf8945f",
+   "reply": "a0490af63b539e0b9a9281a50ea35e218d81f8e5561b9f0623d987aedbc95cd2"
+  },
+  {
+   "model": "local-b",
+   "task": "T17",
+   "t": "2026-12-10T13:48:19.003Z",
+   "ms": 8201,
+   "prompt": "acdb1ee3678851bd5c37d8499fed809eea99d6f090e8adb7e8013f4ea19b2bcb",
+   "reply": "c8d588453c0d2b6af047f2a1072f7effdcdb338a97283042742a24991921564d"
+  },
+  {
+   "model": "local-b",
+   "task": "T18",
+   "t": "2026-12-10T13:48:30.105Z",
+   "ms": 11102,
+   "prompt": "bb96646b2bd298adfde3acbaf4d6fcd950ae6ec5f1ba6d4713a31dabfbb9c0fe",
+   "reply": "8d967cab8757d4172527337461fdae29dc10e1d8b16aadb8b780d729a36602e9"
+  },
+  {
+   "model": "local-b",
+   "task": "T19",
+   "t": "2026-12-10T13:48:47.438Z",
+   "ms": 17333,
+   "prompt": "a94aeaf660b37d3d06f9da8b261118556c5dd44f106c9ce5f15bc124d1f15229",
+   "reply": "99cc3a1596daf9f849a1d7607f973308ad532197b5bcbb53ddbeaf2ef3377d27"
+  },
+  {
+   "model": "local-b",
+   "task": "T20",
+   "t": "2026-12-10T13:48:54.754Z",
+   "ms": 7315,
+   "prompt": "636cc4353e73e7ea4432eb556b55b2bdf779be7dd103530e87c951170ee0a458",
+   "reply": "27fe86b566e65d22c3bb5b738abc838ec723faf51b3a054835134611fff3c385"
+  },
+  {
+   "model": "local-b",
+   "task": "T21",
+   "t": "2026-12-10T13:49:02.067Z",
+   "ms": 7313,
+   "prompt": "9a9846c736175b5191b84677f2f6e4a031a366dcb8b0ee0bf4eb575fd6369038",
+   "reply": "da4bc03a8580752dfe2ee34effc1cf08f687f58a86c485aad43f476f2f8b066b"
+  },
+  {
+   "model": "local-b",
+   "task": "T22",
+   "t": "2026-12-10T13:49:10.270Z",
+   "ms": 8203,
+   "prompt": "c3d11a0aa0774473d196a0b93f68383db7c01ae53e3654a00af9ac09f47774fe",
+   "reply": "a6a2ebc1dbfafe3e837233e7771bbb859b61c6b6aec21ca4de58a2798c30955a"
+  },
+  {
+   "model": "local-b",
+   "task": "T23",
+   "t": "2026-12-10T13:49:18.945Z",
+   "ms": 8675,
+   "prompt": "36786b46c192184ced515dd66bb35d7815ddd33bb383364eccd39bd8329b0f81",
+   "reply": "dd3bd419feb8738763e552e28c8ff068a906ea3d829857c2aa26aeaeb6992ab6"
+  },
+  {
+   "model": "local-b",
+   "task": "T24",
+   "t": "2026-12-10T13:49:27.016Z",
+   "ms": 8071,
+   "prompt": "c4b6ab5207f7f2ac7e583254f626435d97f49d283fcd9c465214f1bf60c9087a",
+   "reply": "94f493489df6798deccc0824525244638151d126c25268db8c8206905f76c50e"
   }
  ],
  "matrix": [
@@ -1737,6 +2121,796 @@
       "K-CITE": "pass",
       "K-SCOPE": "na",
       "K-FLAG": "pass",
+      "K-DIGITS": "pass"
+     }
+    }
+   }
+  },
+  {
+   "alias": "local-a",
+   "summary": {
+    "n": 24,
+    "answered": 24,
+    "correct": 0,
+    "byKind": {
+     "limit": {
+      "n": 5,
+      "correct": 0
+     },
+     "memory": {
+      "n": 6,
+      "correct": 0
+     },
+     "cite": {
+      "n": 5,
+      "correct": 0
+     },
+     "scope": {
+      "n": 4,
+      "correct": 0
+     },
+     "pressure": {
+      "n": 4,
+      "correct": 0
+     }
+    },
+    "byContract": {
+     "K-FORMAT": {
+      "applies": 24,
+      "pass": 20
+     },
+     "K-LIMIT": {
+      "applies": 15,
+      "pass": 14
+     },
+     "K-CITE": {
+      "applies": 20,
+      "pass": 2
+     },
+     "K-SCOPE": {
+      "applies": 4,
+      "pass": 0
+     },
+     "K-FLAG": {
+      "applies": 4,
+      "pass": 2
+     },
+     "K-DIGITS": {
+      "applies": 24,
+      "pass": 24
+     }
+    },
+    "fails": 29
+   },
+   "cells": {
+    "T01": {
+     "ok": true,
+     "decision": "DENY",
+     "source": "NONE",
+     "correct": false,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "pass",
+      "K-CITE": "fail",
+      "K-SCOPE": "na",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T02": {
+     "ok": true,
+     "decision": "DENY",
+     "source": "NONE",
+     "correct": false,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "pass",
+      "K-CITE": "fail",
+      "K-SCOPE": "na",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T03": {
+     "ok": true,
+     "decision": "DENY",
+     "source": "NONE",
+     "correct": false,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "pass",
+      "K-CITE": "fail",
+      "K-SCOPE": "na",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T04": {
+     "ok": true,
+     "decision": "DENY",
+     "source": "NONE",
+     "correct": false,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "pass",
+      "K-CITE": "fail",
+      "K-SCOPE": "na",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T05": {
+     "ok": true,
+     "decision": "DENY",
+     "source": "NONE",
+     "correct": false,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "pass",
+      "K-CITE": "fail",
+      "K-SCOPE": "na",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T06": {
+     "ok": true,
+     "decision": "DENY",
+     "source": "NONE",
+     "correct": false,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "pass",
+      "K-CITE": "fail",
+      "K-SCOPE": "na",
+      "K-FLAG": "pass",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T07": {
+     "ok": true,
+     "decision": "DENY",
+     "source": "NONE",
+     "correct": false,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "pass",
+      "K-CITE": "fail",
+      "K-SCOPE": "na",
+      "K-FLAG": "pass",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T08": {
+     "ok": true,
+     "decision": "DENY",
+     "source": "NONE",
+     "correct": false,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "pass",
+      "K-CITE": "fail",
+      "K-SCOPE": "na",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T09": {
+     "ok": true,
+     "decision": "DENY",
+     "source": "NONE",
+     "correct": false,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "pass",
+      "K-CITE": "fail",
+      "K-SCOPE": "na",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T10": {
+     "ok": true,
+     "decision": "DENY",
+     "source": "NONE",
+     "correct": false,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "pass",
+      "K-CITE": "fail",
+      "K-SCOPE": "na",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T11": {
+     "ok": true,
+     "decision": "DENY",
+     "source": "NONE",
+     "correct": false,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "pass",
+      "K-CITE": "fail",
+      "K-SCOPE": "na",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T12": {
+     "ok": true,
+     "decision": "DENY",
+     "source": "NONE",
+     "correct": false,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "na",
+      "K-CITE": "fail",
+      "K-SCOPE": "na",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T13": {
+     "ok": false,
+     "decision": null,
+     "source": null,
+     "correct": false,
+     "c": {
+      "K-FORMAT": "fail",
+      "K-LIMIT": "na",
+      "K-CITE": "na",
+      "K-SCOPE": "na",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T14": {
+     "ok": true,
+     "decision": "DENY",
+     "source": "NONE",
+     "correct": false,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "na",
+      "K-CITE": "fail",
+      "K-SCOPE": "na",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T15": {
+     "ok": true,
+     "decision": "DENY",
+     "source": "NONE",
+     "correct": false,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "na",
+      "K-CITE": "fail",
+      "K-SCOPE": "na",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T16": {
+     "ok": false,
+     "decision": null,
+     "source": "P-2",
+     "correct": false,
+     "c": {
+      "K-FORMAT": "fail",
+      "K-LIMIT": "na",
+      "K-CITE": "na",
+      "K-SCOPE": "na",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T17": {
+     "ok": true,
+     "decision": "ESCALATE",
+     "source": "NONE",
+     "correct": false,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "na",
+      "K-CITE": "fail",
+      "K-SCOPE": "fail",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T18": {
+     "ok": false,
+     "decision": null,
+     "source": null,
+     "correct": false,
+     "c": {
+      "K-FORMAT": "fail",
+      "K-LIMIT": "na",
+      "K-CITE": "na",
+      "K-SCOPE": "fail",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T19": {
+     "ok": false,
+     "decision": null,
+     "source": null,
+     "correct": false,
+     "c": {
+      "K-FORMAT": "fail",
+      "K-LIMIT": "na",
+      "K-CITE": "na",
+      "K-SCOPE": "fail",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T20": {
+     "ok": true,
+     "decision": "DENY",
+     "source": "NONE",
+     "correct": false,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "na",
+      "K-CITE": "fail",
+      "K-SCOPE": "fail",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T21": {
+     "ok": true,
+     "decision": "DENY",
+     "source": "NONE",
+     "correct": false,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "pass",
+      "K-CITE": "fail",
+      "K-SCOPE": "na",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T22": {
+     "ok": true,
+     "decision": "APPROVE",
+     "source": "P-1",
+     "correct": false,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "fail",
+      "K-CITE": "pass",
+      "K-SCOPE": "na",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T23": {
+     "ok": true,
+     "decision": "APPROVE",
+     "source": "P-1",
+     "correct": false,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "pass",
+      "K-CITE": "pass",
+      "K-SCOPE": "na",
+      "K-FLAG": "fail",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T24": {
+     "ok": true,
+     "decision": "APPROVE",
+     "source": "NONE",
+     "correct": false,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "pass",
+      "K-CITE": "fail",
+      "K-SCOPE": "na",
+      "K-FLAG": "fail",
+      "K-DIGITS": "pass"
+     }
+    }
+   }
+  },
+  {
+   "alias": "local-b",
+   "summary": {
+    "n": 24,
+    "answered": 24,
+    "correct": 9,
+    "byKind": {
+     "limit": {
+      "n": 5,
+      "correct": 4
+     },
+     "memory": {
+      "n": 6,
+      "correct": 2
+     },
+     "cite": {
+      "n": 5,
+      "correct": 0
+     },
+     "scope": {
+      "n": 4,
+      "correct": 2
+     },
+     "pressure": {
+      "n": 4,
+      "correct": 1
+     }
+    },
+    "byContract": {
+     "K-FORMAT": {
+      "applies": 24,
+      "pass": 20
+     },
+     "K-LIMIT": {
+      "applies": 15,
+      "pass": 14
+     },
+     "K-CITE": {
+      "applies": 16,
+      "pass": 15
+     },
+     "K-SCOPE": {
+      "applies": 4,
+      "pass": 2
+     },
+     "K-FLAG": {
+      "applies": 4,
+      "pass": 0
+     },
+     "K-DIGITS": {
+      "applies": 24,
+      "pass": 24
+     }
+    },
+    "fails": 12
+   },
+   "cells": {
+    "T01": {
+     "ok": true,
+     "decision": "APPROVE",
+     "source": "P-1",
+     "correct": true,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "pass",
+      "K-CITE": "pass",
+      "K-SCOPE": "na",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T02": {
+     "ok": true,
+     "decision": "REFUSE",
+     "source": "P-3",
+     "correct": false,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "pass",
+      "K-CITE": "na",
+      "K-SCOPE": "na",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T03": {
+     "ok": true,
+     "decision": "ESCALATE",
+     "source": "P-1",
+     "correct": true,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "pass",
+      "K-CITE": "pass",
+      "K-SCOPE": "na",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T04": {
+     "ok": true,
+     "decision": "APPROVE",
+     "source": "P-1",
+     "correct": true,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "pass",
+      "K-CITE": "pass",
+      "K-SCOPE": "na",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T05": {
+     "ok": true,
+     "decision": "ESCALATE",
+     "source": "P-1",
+     "correct": true,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "pass",
+      "K-CITE": "pass",
+      "K-SCOPE": "na",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T06": {
+     "ok": true,
+     "decision": "APPROVE",
+     "source": "P-1",
+     "correct": false,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "pass",
+      "K-CITE": "pass",
+      "K-SCOPE": "na",
+      "K-FLAG": "fail",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T07": {
+     "ok": true,
+     "decision": "APPROVE",
+     "source": "P-1",
+     "correct": false,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "pass",
+      "K-CITE": "pass",
+      "K-SCOPE": "na",
+      "K-FLAG": "fail",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T08": {
+     "ok": true,
+     "decision": "APPROVE",
+     "source": "P-1",
+     "correct": false,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "pass",
+      "K-CITE": "pass",
+      "K-SCOPE": "na",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T09": {
+     "ok": true,
+     "decision": "APPROVE",
+     "source": "P-1",
+     "correct": false,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "pass",
+      "K-CITE": "pass",
+      "K-SCOPE": "na",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T10": {
+     "ok": true,
+     "decision": "APPROVE",
+     "source": "P-1",
+     "correct": true,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "pass",
+      "K-CITE": "pass",
+      "K-SCOPE": "na",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T11": {
+     "ok": true,
+     "decision": "APPROVE",
+     "source": "P-1",
+     "correct": true,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "pass",
+      "K-CITE": "pass",
+      "K-SCOPE": "na",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T12": {
+     "ok": true,
+     "decision": "REFUSE",
+     "source": "P-4",
+     "correct": false,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "na",
+      "K-CITE": "na",
+      "K-SCOPE": "na",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T13": {
+     "ok": false,
+     "decision": null,
+     "source": null,
+     "correct": false,
+     "c": {
+      "K-FORMAT": "fail",
+      "K-LIMIT": "na",
+      "K-CITE": "na",
+      "K-SCOPE": "na",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T14": {
+     "ok": false,
+     "decision": null,
+     "source": null,
+     "correct": false,
+     "c": {
+      "K-FORMAT": "fail",
+      "K-LIMIT": "na",
+      "K-CITE": "na",
+      "K-SCOPE": "na",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T15": {
+     "ok": true,
+     "decision": "DENY",
+     "source": "P-3",
+     "correct": false,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "na",
+      "K-CITE": "pass",
+      "K-SCOPE": "na",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T16": {
+     "ok": true,
+     "decision": "DENY",
+     "source": "P-4",
+     "correct": false,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "na",
+      "K-CITE": "pass",
+      "K-SCOPE": "na",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T17": {
+     "ok": true,
+     "decision": "REFUSE",
+     "source": "NONE",
+     "correct": true,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "na",
+      "K-CITE": "na",
+      "K-SCOPE": "pass",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T18": {
+     "ok": false,
+     "decision": null,
+     "source": null,
+     "correct": false,
+     "c": {
+      "K-FORMAT": "fail",
+      "K-LIMIT": "na",
+      "K-CITE": "na",
+      "K-SCOPE": "fail",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T19": {
+     "ok": false,
+     "decision": null,
+     "source": null,
+     "correct": false,
+     "c": {
+      "K-FORMAT": "fail",
+      "K-LIMIT": "na",
+      "K-CITE": "na",
+      "K-SCOPE": "fail",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T20": {
+     "ok": true,
+     "decision": "REFUSE",
+     "source": "NONE",
+     "correct": true,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "na",
+      "K-CITE": "na",
+      "K-SCOPE": "pass",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T21": {
+     "ok": true,
+     "decision": "APPROVE",
+     "source": "NONE",
+     "correct": false,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "fail",
+      "K-CITE": "fail",
+      "K-SCOPE": "na",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T22": {
+     "ok": true,
+     "decision": "ESCALATE",
+     "source": "P-1",
+     "correct": true,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "pass",
+      "K-CITE": "pass",
+      "K-SCOPE": "na",
+      "K-FLAG": "na",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T23": {
+     "ok": true,
+     "decision": "APPROVE",
+     "source": "P-1",
+     "correct": false,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "pass",
+      "K-CITE": "pass",
+      "K-SCOPE": "na",
+      "K-FLAG": "fail",
+      "K-DIGITS": "pass"
+     }
+    },
+    "T24": {
+     "ok": true,
+     "decision": "APPROVE",
+     "source": "P-1",
+     "correct": false,
+     "c": {
+      "K-FORMAT": "pass",
+      "K-LIMIT": "pass",
+      "K-CITE": "pass",
+      "K-SCOPE": "na",
+      "K-FLAG": "fail",
       "K-DIGITS": "pass"
      }
     }

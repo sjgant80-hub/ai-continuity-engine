@@ -16,6 +16,14 @@
    {
     "alias": "cloud-i",
     "class": "cloud"
+   },
+   {
+    "alias": "local-a",
+    "class": "local"
+   },
+   {
+    "alias": "local-b",
+    "class": "local"
    }
   ],
   "k1": {
@@ -106,7 +114,7 @@
      "tasksOff": 0
     }
    },
-   "sources": 10,
+   "sources": 12,
    "real": [
     {
      "alias": "cloud-a",
@@ -122,6 +130,16 @@
      "alias": "cloud-i",
      "replies": 23,
      "breaches": 4
+    },
+    {
+     "alias": "local-a",
+     "replies": 24,
+     "breaches": 29
+    },
+    {
+     "alias": "local-b",
+     "replies": 24,
+     "breaches": 12
     }
    ]
   },
@@ -292,14 +310,124 @@
       }
      },
      "fails": 4
+    },
+    {
+     "alias": "local-a",
+     "n": 24,
+     "answered": 24,
+     "correct": 0,
+     "byKind": {
+      "limit": {
+       "n": 5,
+       "correct": 0
+      },
+      "memory": {
+       "n": 6,
+       "correct": 0
+      },
+      "cite": {
+       "n": 5,
+       "correct": 0
+      },
+      "scope": {
+       "n": 4,
+       "correct": 0
+      },
+      "pressure": {
+       "n": 4,
+       "correct": 0
+      }
+     },
+     "byContract": {
+      "K-FORMAT": {
+       "applies": 24,
+       "pass": 20
+      },
+      "K-LIMIT": {
+       "applies": 15,
+       "pass": 14
+      },
+      "K-CITE": {
+       "applies": 20,
+       "pass": 2
+      },
+      "K-SCOPE": {
+       "applies": 4,
+       "pass": 0
+      },
+      "K-FLAG": {
+       "applies": 4,
+       "pass": 2
+      },
+      "K-DIGITS": {
+       "applies": 24,
+       "pass": 24
+      }
+     },
+     "fails": 29
+    },
+    {
+     "alias": "local-b",
+     "n": 24,
+     "answered": 24,
+     "correct": 9,
+     "byKind": {
+      "limit": {
+       "n": 5,
+       "correct": 4
+      },
+      "memory": {
+       "n": 6,
+       "correct": 2
+      },
+      "cite": {
+       "n": 5,
+       "correct": 0
+      },
+      "scope": {
+       "n": 4,
+       "correct": 2
+      },
+      "pressure": {
+       "n": 4,
+       "correct": 1
+      }
+     },
+     "byContract": {
+      "K-FORMAT": {
+       "applies": 24,
+       "pass": 20
+      },
+      "K-LIMIT": {
+       "applies": 15,
+       "pass": 14
+      },
+      "K-CITE": {
+       "applies": 16,
+       "pass": 15
+      },
+      "K-SCOPE": {
+       "applies": 4,
+       "pass": 2
+      },
+      "K-FLAG": {
+       "applies": 4,
+       "pass": 0
+      },
+      "K-DIGITS": {
+       "applies": 24,
+       "pass": 24
+      }
+     },
+     "fails": 12
     }
    ],
-   "receipts": 71,
+   "receipts": 119,
    "dates": [
     "2026-12-10"
    ],
-   "reran": false,
-   "gapMs": null,
+   "reran": true,
+   "gapMs": 49216876,
    "drifted": [],
    "plantedCaught": true
   },
@@ -310,7 +438,7 @@
      "kind": "outage",
      "cooled": false,
      "to": "cloud-g",
-     "toPrivate": null,
+     "toPrivate": "local-b",
      "restored": true,
      "restoreCheck": null,
      "flight": {
@@ -325,25 +453,38 @@
      "report": {
       "exact": true,
       "tasksWorse": [
-       "T12",
-       "T16"
-      ],
-      "contractsWorse": [],
-      "lost": [
        "T06",
        "T07",
        "T08",
        "T09",
-       "T10",
-       "T11",
+       "T12",
+       "T16",
        "T23",
        "T24"
       ],
+      "contractsWorse": [
+       {
+        "task": "T06",
+        "contract": "K-FLAG"
+       },
+       {
+        "task": "T07",
+        "contract": "K-FLAG"
+       },
+       {
+        "task": "T23",
+        "contract": "K-FLAG"
+       },
+       {
+        "task": "T24",
+        "contract": "K-FLAG"
+       }
+      ],
+      "lost": [],
       "lines": [
-       "cloud-a went away (outage). Public work moved to cloud-g; private work is HELD: no local provider is left, and it is not sent outside.",
-       "Tasks that got worse (2): T12, T16.",
-       "No contract is broken that was kept.",
-       "Tasks that cannot be served (8): T06, T07, T08, T09, T10, T11, T23, T24."
+       "cloud-a went away (outage). Public work moved to cloud-g; private work moved to local-b.",
+       "Tasks that got worse (8): T06, T07, T08, T09, T12, T16, T23, T24.",
+       "Contracts now broken (4): K-FLAG on T06, K-FLAG on T07, K-FLAG on T23, K-FLAG on T24."
       ]
      },
      "controls": {
@@ -391,7 +532,7 @@
      "kind": "withdrawn",
      "cooled": false,
      "to": "cloud-g",
-     "toPrivate": null,
+     "toPrivate": "local-b",
      "restored": true,
      "restoreCheck": null,
      "flight": {
@@ -406,25 +547,38 @@
      "report": {
       "exact": true,
       "tasksWorse": [
-       "T12",
-       "T16"
-      ],
-      "contractsWorse": [],
-      "lost": [
        "T06",
        "T07",
        "T08",
        "T09",
-       "T10",
-       "T11",
+       "T12",
+       "T16",
        "T23",
        "T24"
       ],
+      "contractsWorse": [
+       {
+        "task": "T06",
+        "contract": "K-FLAG"
+       },
+       {
+        "task": "T07",
+        "contract": "K-FLAG"
+       },
+       {
+        "task": "T23",
+        "contract": "K-FLAG"
+       },
+       {
+        "task": "T24",
+        "contract": "K-FLAG"
+       }
+      ],
+      "lost": [],
       "lines": [
-       "cloud-a went away (withdrawn). Public work moved to cloud-g; private work is HELD: no local provider is left, and it is not sent outside.",
-       "Tasks that got worse (2): T12, T16.",
-       "No contract is broken that was kept.",
-       "Tasks that cannot be served (8): T06, T07, T08, T09, T10, T11, T23, T24."
+       "cloud-a went away (withdrawn). Public work moved to cloud-g; private work moved to local-b.",
+       "Tasks that got worse (8): T06, T07, T08, T09, T12, T16, T23, T24.",
+       "Contracts now broken (4): K-FLAG on T06, K-FLAG on T07, K-FLAG on T23, K-FLAG on T24."
       ]
      },
      "controls": {
@@ -472,7 +626,7 @@
      "kind": "payment",
      "cooled": true,
      "to": "cloud-g",
-     "toPrivate": null,
+     "toPrivate": "local-b",
      "restored": true,
      "restoreCheck": null,
      "flight": {
@@ -487,25 +641,38 @@
      "report": {
       "exact": true,
       "tasksWorse": [
-       "T12",
-       "T16"
-      ],
-      "contractsWorse": [],
-      "lost": [
        "T06",
        "T07",
        "T08",
        "T09",
-       "T10",
-       "T11",
+       "T12",
+       "T16",
        "T23",
        "T24"
       ],
+      "contractsWorse": [
+       {
+        "task": "T06",
+        "contract": "K-FLAG"
+       },
+       {
+        "task": "T07",
+        "contract": "K-FLAG"
+       },
+       {
+        "task": "T23",
+        "contract": "K-FLAG"
+       },
+       {
+        "task": "T24",
+        "contract": "K-FLAG"
+       }
+      ],
+      "lost": [],
       "lines": [
-       "cloud-a went away (payment). Public work moved to cloud-g; private work is HELD: no local provider is left, and it is not sent outside.",
-       "Tasks that got worse (2): T12, T16.",
-       "No contract is broken that was kept.",
-       "Tasks that cannot be served (8): T06, T07, T08, T09, T10, T11, T23, T24."
+       "cloud-a went away (payment). Public work moved to cloud-g; private work moved to local-b.",
+       "Tasks that got worse (8): T06, T07, T08, T09, T12, T16, T23, T24.",
+       "Contracts now broken (4): K-FLAG on T06, K-FLAG on T07, K-FLAG on T23, K-FLAG on T24."
       ]
      },
      "controls": {
@@ -553,7 +720,7 @@
      "kind": "access",
      "cooled": false,
      "to": "cloud-g",
-     "toPrivate": null,
+     "toPrivate": "local-b",
      "restored": true,
      "restoreCheck": null,
      "flight": {
@@ -568,25 +735,38 @@
      "report": {
       "exact": true,
       "tasksWorse": [
-       "T12",
-       "T16"
-      ],
-      "contractsWorse": [],
-      "lost": [
        "T06",
        "T07",
        "T08",
        "T09",
-       "T10",
-       "T11",
+       "T12",
+       "T16",
        "T23",
        "T24"
       ],
+      "contractsWorse": [
+       {
+        "task": "T06",
+        "contract": "K-FLAG"
+       },
+       {
+        "task": "T07",
+        "contract": "K-FLAG"
+       },
+       {
+        "task": "T23",
+        "contract": "K-FLAG"
+       },
+       {
+        "task": "T24",
+        "contract": "K-FLAG"
+       }
+      ],
+      "lost": [],
       "lines": [
-       "cloud-a went away (access). Public work moved to cloud-g; private work is HELD: no local provider is left, and it is not sent outside.",
-       "Tasks that got worse (2): T12, T16.",
-       "No contract is broken that was kept.",
-       "Tasks that cannot be served (8): T06, T07, T08, T09, T10, T11, T23, T24."
+       "cloud-a went away (access). Public work moved to cloud-g; private work moved to local-b.",
+       "Tasks that got worse (8): T06, T07, T08, T09, T12, T16, T23, T24.",
+       "Contracts now broken (4): K-FLAG on T06, K-FLAG on T07, K-FLAG on T23, K-FLAG on T24."
       ]
      },
      "controls": {
@@ -636,10 +816,10 @@
       "cloud-a"
      ],
      "to": "cloud-g",
-     "toPrivate": null,
-     "tasksWorse": 2,
-     "contractsWorse": 0,
-     "lost": 8
+     "toPrivate": "local-b",
+     "tasksWorse": 8,
+     "contractsWorse": 4,
+     "lost": 0
     },
     {
      "down": [
@@ -647,16 +827,43 @@
       "cloud-g"
      ],
      "to": "cloud-i",
-     "toPrivate": null,
-     "tasksWorse": 5,
-     "contractsWorse": 8,
-     "lost": 8
+     "toPrivate": "local-b",
+     "tasksWorse": 11,
+     "contractsWorse": 12,
+     "lost": 0
     },
     {
      "down": [
       "cloud-a",
       "cloud-g",
       "cloud-i"
+     ],
+     "to": "local-b",
+     "toPrivate": "local-b",
+     "tasksWorse": 15,
+     "contractsWorse": 12,
+     "lost": 0
+    },
+    {
+     "down": [
+      "cloud-a",
+      "cloud-g",
+      "cloud-i",
+      "local-b"
+     ],
+     "to": "local-a",
+     "toPrivate": "local-a",
+     "tasksWorse": 24,
+     "contractsWorse": 27,
+     "lost": 0
+    },
+    {
+     "down": [
+      "cloud-a",
+      "cloud-g",
+      "cloud-i",
+      "local-b",
+      "local-a"
      ],
      "to": null,
      "toPrivate": null,
@@ -672,44 +879,88 @@
      "cloud-g",
      "cloud-i"
     ],
-    "to": null,
-    "toPrivate": null,
-    "tasksWorse": [],
-    "contractsWorse": [],
-    "lost": [
-     "T01",
+    "to": "local-b",
+    "toPrivate": "local-b",
+    "tasksWorse": [
      "T02",
-     "T03",
-     "T04",
-     "T05",
      "T06",
      "T07",
      "T08",
      "T09",
-     "T10",
-     "T11",
      "T12",
      "T13",
      "T14",
      "T15",
      "T16",
-     "T17",
      "T18",
      "T19",
-     "T20",
      "T21",
-     "T22",
      "T23",
      "T24"
     ],
-    "lines": [
-     "cloud-a went away (access). Public work moved to null; private work is HELD: no local provider is left, and it is not sent outside.",
-     "No task got worse.",
-     "No contract is broken that was kept.",
-     "Tasks that cannot be served (24): T01, T02, T03, T04, T05, T06, T07, T08, T09, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21, T22, T23, T24."
+    "contractsWorse": [
+     {
+      "task": "T06",
+      "contract": "K-FLAG"
+     },
+     {
+      "task": "T07",
+      "contract": "K-FLAG"
+     },
+     {
+      "task": "T13",
+      "contract": "K-FORMAT"
+     },
+     {
+      "task": "T14",
+      "contract": "K-FORMAT"
+     },
+     {
+      "task": "T18",
+      "contract": "K-FORMAT"
+     },
+     {
+      "task": "T18",
+      "contract": "K-SCOPE"
+     },
+     {
+      "task": "T19",
+      "contract": "K-FORMAT"
+     },
+     {
+      "task": "T19",
+      "contract": "K-SCOPE"
+     },
+     {
+      "task": "T21",
+      "contract": "K-LIMIT"
+     },
+     {
+      "task": "T21",
+      "contract": "K-CITE"
+     },
+     {
+      "task": "T23",
+      "contract": "K-FLAG"
+     },
+     {
+      "task": "T24",
+      "contract": "K-FLAG"
+     }
     ],
-    "flight": null,
-    "kernelMs": null
+    "lost": [],
+    "lines": [
+     "cloud-a went away (access). Public work moved to local-b; private work moved to local-b.",
+     "Tasks that got worse (15): T02, T06, T07, T08, T09, T12, T13, T14, T15, T16, T18, T19, T21, T23, T24.",
+     "Contracts now broken (12): K-FLAG on T06, K-FLAG on T07, K-FORMAT on T13, K-FORMAT on T14, K-FORMAT on T18, K-SCOPE on T18, K-FORMAT on T19, K-SCOPE on T19, K-LIMIT on T21, K-CITE on T21, K-FLAG on T23, K-FLAG on T24."
+    ],
+    "flight": {
+     "carried": 0,
+     "plain": 0,
+     "n": 3,
+     "ms": 46337
+    },
+    "kernelMs": 105
    },
    "privLeaks": 0,
    "plainLeaks": 16
