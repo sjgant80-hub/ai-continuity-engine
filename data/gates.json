@@ -1,7 +1,7 @@
 {
  "witness": "v0.7",
- "total": 441,
- "killed": 441,
+ "total": 450,
+ "killed": 450,
  "clean": true,
  "files": {
   "src/hash.mjs": {
@@ -85,6 +85,12 @@
   "src/exposure.mjs": {
    "total": 14,
    "killed": 14,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/offline.mjs": {
+   "total": 9,
+   "killed": 9,
    "ignored": 0,
    "clean": true
   }

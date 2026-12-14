@@ -7,6 +7,7 @@
 <meta name="description" content="A tested disaster-recovery plan for the AI your operation runs on. When a provider vanishes it switches, carries the memory and rules across, and names exactly which tasks and contracts got worse. Every number links to a recorded run, which CI re-makes from a tape of replies with no model.">
 <meta name="theme-color" content="#02070c">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 /*HOUSE_CSS*/
 .tl{list-style:none;margin:1.1rem 0 0;padding:0;border-left:2px solid var(--line,#1b2a3a)}
@@ -35,14 +36,42 @@ details.deep{border:1px solid #1b2a3a;border-radius:10px;margin:.7rem 0;backgrou
 details.deep>summary{cursor:pointer;padding:.8rem 1rem;font-family:'Fraunces',serif;font-size:1.05rem}
 details.deep>.in{padding:0 1rem 1rem}
 details.deep p,details.deep li{color:#aebecb;line-height:1.55;margin:.5rem 0}
-.jump{margin:1.4rem 0 0;font-size:.9rem;line-height:1.9;color:#8fa3b3}
-.jump a{color:#bfe9ef;text-decoration:none;border-bottom:1px solid rgba(191,233,239,.3);padding:.1rem 0}
+.jump{margin:1.2rem 0 0;font-size:.9rem;line-height:1.5;color:#8fa3b3}
+.jump a{display:inline-block;color:#bfe9ef;text-decoration:none;border-bottom:1px solid rgba(191,233,239,.3);padding:.45rem .15rem}
 .jump a:hover,.jump a:focus-visible{border-bottom-color:#bfe9ef}
+.skip{position:absolute;left:-9999px;top:0}
+.skip:focus{left:8px;top:8px;z-index:99;background:#49e8c8;color:#021310;padding:.7rem 1rem;border-radius:6px;font-family:'JetBrains Mono',monospace}
+.stat .src{padding:6px 0;margin-top:4px}
+.cols h3{margin:.1rem 0 .4rem;font-family:'Fraunces',serif;font-weight:500;font-size:1rem}
+.ctl .btn{white-space:normal;text-align:left}
+.ctl label,.ctl label>span{min-width:0;max-width:100%}
+.ctl label>span select{width:100%}
+.fig{margin:1.2rem 0;background:#060e18;border:1px solid #1b2a3a;border-radius:12px;padding:.9rem 1rem .5rem}
+.fig figcaption{color:#aebecb;font-size:.92rem;line-height:1.5;margin:0 0 .5rem}
+.fig figcaption b{color:#e9f2f6}
+.fig .sc{overflow-x:auto}
+.fig .sc:focus-visible{outline:2px solid var(--cyan,#49e8c8);outline-offset:2px}
+.fig svg{display:block;width:100%;min-width:640px;height:auto}
+.fl text{font:500 11.5px 'JetBrains Mono',monospace;fill:#cfe0e8}
+.fl .lane{fill:rgba(255,255,255,.03);stroke:#13222f}
+.fl .lab{font-weight:700;fill:#e9f2f6}
+.fl .sub,.fl .muted{fill:#8fa3b3;font-size:10.5px}
+.fl .r{fill:rgba(255,107,107,.22);stroke:#ff6b6b}
+.fl .g{fill:rgba(255,207,106,.2);stroke:#ffcf6a}
+.fl .c{fill:rgba(73,232,200,.28);stroke:#49e8c8}
+.fl .ax{stroke:#2b3d4a}
+.fl .tk{stroke:#2b3d4a;stroke-dasharray:3 4}
+.fl .k{fill:rgba(73,232,200,.16);stroke:#49e8c8}
+.fl .w{fill:#ff6b6b;stroke:#ff6b6b}
+.fl .dot{fill:#02070c;stroke:none}
+.fl .goodt{fill:#49e8c8}.fl .badt{fill:#ff8a8a}
+@media(max-width:680px){.stat .n{white-space:normal;font-size:clamp(26px,9vw,44px);line-height:1.15}.stat .n .was,.stat .n .now,.stat .n .arrow{display:inline-block}}
 .ctl label{display:inline-flex;flex-direction:column;gap:.25rem;margin:.3rem 1rem .3rem 0;font-size:.85rem;color:#aebecb}
 .ctl input[type=number],.ctl select{background:#0c141b;color:#e8f0f5;border:1px solid #2b3d4a;border-radius:6px;padding:.45rem .6rem;font:inherit;min-width:9rem}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to the content</a>
 <header class="hero" id="top">
   <canvas id="crystal" role="img" aria-label="A crystal of 32 faces. Each lit face is one of this build's claims: cyan when it passed, red when it failed, gold while it is still being sealed."></canvas>
   <div class="hero-shade"></div>
@@ -51,11 +80,12 @@ details.deep p,details.deep li{color:#aebecb;line-height:1.55;margin:.5rem 0}
     <h1>Your AI supplier disappears tomorrow. <em>We drilled it.</em></h1>
     <p class="sub">A tested disaster-recovery plan for the AI your operation runs on. When a provider vanishes it switches, carries the memory and rules across, and names exactly which tasks and contracts got worse.</p>
     <div class="cta"><a class="btn primary" href="#result">See the drill →</a><a class="btn ghost" href="#glass">Try to break it</a></div>
-    <p class="jump"><a href="#what">Start here</a> · <a href="#how">How it works</a> · <a href="#department">A department's bad day</a> · <a href="#glass">Break it</a> · <a href="#blueprint">Blueprint</a> · <a href="#buyers">For buyers</a> · <a href="#whitepaper">White paper</a></p>
+    <nav class="jump" aria-label="On this page"><a href="#what">Start here</a> · <a href="#how">How it works</a> · <a href="#department">A department's bad day</a> · <a href="#glass">Break it</a> · <a href="#blueprint">Blueprint</a> · <a href="#buyers">For buyers</a> · <a href="#whitepaper">White paper</a></nav>
   </div>
   <p class="facet" id="facet" aria-live="polite">Sealing now.</p>
 </header>
 
+<main id="main">
 <section class="pad" id="result">
   <div class="wrap">
     <p class="kline reveal">The result</p>
@@ -93,7 +123,8 @@ details.deep p,details.deep li{color:#aebecb;line-height:1.55;margin:.5rem 0}
   <div class="wrap">
     <p class="kline reveal">How it works · traced from the real drill</p>
     <h2 class="claim reveal">One provider vanished. <b>This is what happened, second by second.</b></h2>
-    <div class="reveal" id="trace">Sealing now.</div>
+    <div id="failDiagram">Sealing now.</div>
+    <details class="deep"><summary>The outage as text, second by second</summary><div class="in"><div id="trace">Sealing now.</div></div></details>
     <p class="sub2 reveal">Got worse means served, and now wrong or breaking a contract. Cannot be served means private tasks held because no local provider was in the run: the engine will not send them outside.</p>
     <div class="cols reveal" id="inflight">Sealing now.</div>
     <details class="deep"><summary>The capability matrix: the same 24 tasks on every model</summary><div class="in"><div class="cut" id="matrixTable">Sealing now.</div></div></details>
@@ -171,14 +202,14 @@ REASON: write your own</textarea></div>
     <p class="sub2 reveal">What it gives each role, where it fits the duties you already carry, how to roll it out, and what it does not do. No prices here: terms are agreed per deployment.</p>
 
     <details class="deep"><summary>What it gives each role</summary><div class="in"><div class="cols">
-      <div><h4>CIO</h4><p>One signed file defines the operation, independent of any provider. Swapping a supplier becomes a tested change, not a re-platforming. The matrix tells you in advance what each alternative can and cannot do.</p></div>
-      <div><h4>CISO</h4><p>The bundle is tamper-evident against a key you hold outside it. The contract checker is a pure function: it can rule on any reply, in the test suite or on live traffic you wire it to. This build wires it to the suite only. Private work is held, never sent outside your boundary, when no local provider is left.</p></div>
-      <div><h4>Resilience lead</h4><p>A drill you can repeat, with a report: what moved, how long it took, whether the state came with it, what got worse. Reports are dated evidence for exit and recovery testing.</p></div>
-      <div><h4>Chief executive, accounting officer</h4><p>You carry the question "if that supplier went tomorrow, what stops?". Today the honest answer is "we don't know". This turns it into a dated report: which services keep running, which get worse, which are held, and what a person must cover in the meantime. It is evidence you can put in front of a board, an auditor or a minister, with the limits stated.</p></div>
-      <div><h4>Finance director</h4><p>The software has no licence fee (MIT). The cost to you is the work of writing your own tasks and running your own drills. The calculator below turns your volumes and your cost of a wrong task into the exposure on a bad day, using the share this drill measured. It has no price or saving built in: every figure in it is yours, so it cannot flatter you.</p></div>
-      <div><h4>Operations, service owner</h4><p>You learn before the day which tasks must go to a person if the replacement cannot be trusted with them, and which can wait. The report names tasks and rules, not a score. You can repeat the drill after every change of provider or model.</p></div>
-      <div><h4>Data protection officer</h4><p>Work marked private is only ever routed to a local provider; if none is left it is held and reported, never sent elsewhere. The recorded run used made-up data only. Whether your real tasks may be sent to a given provider is your decision and your assessment; this engine enforces the rule you set, it does not make that decision for you.</p></div>
-      <div><h4>Procurement</h4><p>MIT licence, no licence fee for the software. Supplier: AI Native Solutions; built by Kar, the estate's builder. Support, service levels and liability are agreed per deployment, and no company number or terms are on this page. The bundle is plain JSON you own, in formats documented by the source here.</p></div>
+      <div><h3>CIO</h3><p>One signed file defines the operation, independent of any provider. Swapping a supplier becomes a tested change, not a re-platforming. The matrix tells you in advance what each alternative can and cannot do.</p></div>
+      <div><h3>CISO</h3><p>The bundle is tamper-evident against a key you hold outside it. The contract checker is a pure function: it can rule on any reply, in the test suite or on live traffic you wire it to. This build wires it to the suite only. Private work is held, never sent outside your boundary, when no local provider is left.</p></div>
+      <div><h3>Resilience lead</h3><p>A drill you can repeat, with a report: what moved, how long it took, whether the state came with it, what got worse. Reports are dated evidence for exit and recovery testing.</p></div>
+      <div><h3>Chief executive, accounting officer</h3><p>You carry the question "if that supplier went tomorrow, what stops?". Today the honest answer is "we don't know". This turns it into a dated report: which services keep running, which get worse, which are held, and what a person must cover in the meantime. It is evidence you can put in front of a board, an auditor or a minister, with the limits stated.</p></div>
+      <div><h3>Finance director</h3><p>The software has no licence fee (MIT). The cost to you is the work of writing your own tasks and running your own drills. The calculator below turns your volumes and your cost of a wrong task into the exposure on a bad day, using the share this drill measured. It has no price or saving built in: every figure in it is yours, so it cannot flatter you.</p></div>
+      <div><h3>Operations, service owner</h3><p>You learn before the day which tasks must go to a person if the replacement cannot be trusted with them, and which can wait. The report names tasks and rules, not a score. You can repeat the drill after every change of provider or model.</p></div>
+      <div><h3>Data protection officer</h3><p>Work marked private is only ever routed to a local provider; if none is left it is held and reported, never sent elsewhere. The recorded run used made-up data only. Whether your real tasks may be sent to a given provider is your decision and your assessment; this engine enforces the rule you set, it does not make that decision for you.</p></div>
+      <div><h3>Procurement</h3><p>MIT licence, no licence fee for the software. Supplier: AI Native Solutions; built by Kar, the estate's builder. Support, service levels and liability are agreed per deployment, and no company number or terms are on this page. The bundle is plain JSON you own, in formats documented by the source here.</p></div>
     </div></div></details>
 
     <details class="deep"><summary>What a bad day costs, in your numbers</summary><div class="in">
@@ -195,7 +226,7 @@ REASON: write your own</textarea></div>
       <p><b>Who holds the keys?</b> You. The bundle is signed with a key you generate and hold; its id is pinned outside the file, so an edit re-signed under someone else's key is refused. The scheme is a textbook hash-based one built from SHA-256 alone, not a standardised one: a deployment should swap in a standard scheme and use a fresh key for each version. The demo key on this page is public on purpose, so anyone can re-run it.</p>
       <p><b>What is recorded?</b> Every reply, with its time, latency and the hashes of the request and the reply. In a real deployment the tape holds your replies in full, so keep it where you keep any record of that sensitivity.</p>
       <p><b>What code do we run, and what does it pull in?</b> Plain Node.js scripts and browser code, with no third-party packages. The few parts reused from elsewhere in the estate are copied byte for byte and pinned by hash (<a href="vendor/PROVENANCE.json">vendor/PROVENANCE.json</a>). Every file that holds logic is mutation-gated: a deliberate small breakage of the code must make a test fail, for every breakage.</p>
-      <p><b>Can it run with no network?</b> The local stage talks only to the model server on the same machine, so with only local providers configured nothing leaves the machine. This build has not been tested on an air-gapped network; test it on yours in the pilot.</p>
+      <p><b>Can it run with no network?</b> The local stage talks only to the model server on the same machine, so with only local providers configured nothing leaves the machine. This page also opens with no network after one visit (a service worker keeps its own files). This build has not been tested on an air-gapped network; test it on yours in the pilot.</p>
       <p><b>Encryption and keys during a failover?</b> The bundle and the tape are signed, not encrypted: signing proves nothing changed, it does not keep anything secret. They hold your rules and your replies, so keep them under your own encryption at rest and in transit, as you would any record of that kind. The signing key never travels: the far side checks the signature against the anchor you hold, and the memory against its own ledger.</p>
       <p><b>Accreditation and certification?</b> None is claimed. This build holds no ISO 27001, SOC 2, Cyber Essentials or government accreditation, and no independent penetration test or code review has been made. It is the kind of evidence you add to your own assurance, not a certificate.</p>
       <p><b>Personal data?</b> Use made-up or pseudonymised tasks in the pilot. Any data protection assessment, processing agreement or retention rule is yours to agree for a real deployment; none is on this page.</p></div></details>
@@ -274,6 +305,7 @@ REASON: write your own</textarea></div>
   </div></details>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap frow">

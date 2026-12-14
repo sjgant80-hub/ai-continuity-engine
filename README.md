@@ -32,7 +32,7 @@ node scripts/gates.mjs --witness <witness.mjs> --check   # the mutation gate, ev
 ## What is in it
 
 - `src/` the kernels, each mutation-gated: `answer` (the one answer format and parser), `contracts`, `synth` (a made-up
-  refunds desk), `bundle`, `edit` (the single-field adversary), `prompt`, `matrix`, `failover`, `run`, `claims`, `exposure` (what a bad day costs, from your own figures)
+  refunds desk), `bundle`, `edit` (the single-field adversary), `prompt`, `matrix`, `failover`, `run`, `claims`, `exposure` (what a bad day costs, from your own figures), `offline` (what the service worker keeps for a day with no network)
 - `vendor/` copied byte for byte and pinned in `vendor/PROVENANCE.json`: the learned-state ledger and the roll engine
   (from `git-revert-for-ai`), the rotation law and the fail-closed privacy rule of the estate's router (pure functions,
   no key, no address), and LIGHT's SHA-256. LIGHT's dictionary is not vendored.

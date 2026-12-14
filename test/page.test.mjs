@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { page, KERNELS, body } from '../scripts/make-page.mjs';
+import { page, worker, KERNELS, body } from '../scripts/make-page.mjs';
 import STANDARD from '../vendor/house/standard.mjs';
 import { judge, inLane } from '../genome/cell.mjs';
 
@@ -12,6 +12,11 @@ const html = read('index.html'), seed = JSON.parse(read('seed.json'));
 
 test('index.html is exactly the build of page/ and the kernels, baked from the recorded run', async () => {
   assert.equal(html, await page(ROOT), 'run node scripts/make-page.mjs');
+});
+
+test('sw.js is exactly the worker template with the offline rules inlined byte for byte', () => {
+  assert.equal(read('sw.js'), worker(ROOT), 'run node scripts/make-page.mjs');
+  assert.ok(read('sw.js').includes(body(read('src/offline.mjs'), 'src/offline.mjs').code));
 });
 
 test('every kernel is inlined byte for byte', () => {

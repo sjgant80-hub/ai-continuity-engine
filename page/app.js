@@ -49,7 +49,7 @@ function render() {
   const n = (p) => S.verdicts.filter((v) => v.pass === p).length;
   $('facet').innerHTML = S.run ? `${n(true)} claims passed · ${n(false)} failed and kept · ${n(null)} waiting · point at a face` : 'Sealing now · the gold faces are its claims';
   if (S.crystal) S.crystal.setFaces(Array.from({ length: 32 }, (_, i) => (S.verdicts[i] ? (S.verdicts[i].pass === true ? 1 : S.verdicts[i].pass === false ? 3 : 2) : 0)));
-  renderTrace(); renderTables(); renderBlueprint(); renderBoxes(); renderDepartment(); renderExposure(); renderSpec();
+  renderTrace(); renderFailover(); renderTables(); renderBlueprint(); renderBoxes(); renderDepartment(); renderExposure(); renderSpec();
 }
 
 // ── how it works: the first drill, as it ran ──────────────────────────────────────────────────────────────────────
@@ -65,7 +65,75 @@ function renderTrace() {
   ];
   $('trace').innerHTML = `<ul class="tl">${steps.map(([t, text, bad]) => `<li class="${bad ? 'bad' : ''}"><span class="t">+${fmtS(t)}</span><span>${esc(text)}</span></li>`).join('')}</ul>${d.report.lines.map((l) => `<p class="mono">${esc(l)}</p>`).join('')}`;
   const f = S.rows && S.rows.featured ? S.rows.featured.requests : [];
-  $('inflight').innerHTML = f.length ? f.map((x) => `<div><h4>${esc(x.id)} · right answer ${esc(x.truth.decision)} ${esc(x.truth.source)}</h4><p class="mono">${esc(x.user)}</p><p class="${x.carriedRight ? 'good' : 'badc'}">State carried: ${esc(first(x.carried))} ${x.carriedRight ? '✓' : '✗'}</p><p class="${x.plainRight ? 'good' : 'badc'}">Plain fallback: ${esc(first(x.plain))} ${x.plainRight ? '✓' : '✗'}</p></div>`).join('') : SEALING;
+  $('inflight').innerHTML = f.length ? f.map((x) => `<div><h3>${esc(x.id)} · right answer ${esc(x.truth.decision)} ${esc(x.truth.source)}</h3><p class="mono">${esc(x.user)}</p><p class="${x.carriedRight ? 'good' : 'badc'}">State carried: ${esc(first(x.carried))} ${x.carriedRight ? '✓' : '✗'}</p><p class="${x.plainRight ? 'good' : 'badc'}">Plain fallback: ${esc(first(x.plain))} ${x.plainRight ? '✓' : '✗'}</p></div>`).join('') : SEALING;
+}
+
+// ── how it works, drawn: the recorded drills as lanes on a time axis, and the 24 tasks as a strip ───────────────────
+// All of it comes from data/run.json and the opened bundle. No number here is typed in.
+const FW = 700, FX0 = 132, FX1 = 684, f1 = (n) => Math.round(n * 10) / 10;
+function laneFigure(o) {
+  const X = (t) => f1(FX0 + ((FX1 - FX0) * Math.min(Math.max(t, 0), o.tMax)) / o.tMax), RH = 34, GAP = 10, top = 12;
+  const axisY = top + o.rows.length * (RH + GAP) + 2, p = [];
+  for (const t of o.ticks) { const x = X(t.t); p.push(`<line class="tk" x1="${x}" y1="${top}" x2="${x}" y2="${axisY}"/><text class="muted" x="${x}" y="${axisY + 16}" text-anchor="middle">${esc(t.label)}</text>`); }
+  p.push(`<line class="ax" x1="${FX0}" y1="${axisY}" x2="${FX1}" y2="${axisY}"/>`);
+  o.rows.forEach((r, i) => {
+    const y = top + i * (RH + GAP);
+    p.push(`<rect class="lane" x="0.5" y="${y}" width="${FW - 1}" height="${RH}" rx="6"/><text class="lab" x="10" y="${y + 15}">${esc(r.label)}</text><text class="sub" x="10" y="${y + 28}">${esc(r.sub)}</text>`);
+    for (const b of r.bars) { const x = X(b.from), w = Math.max(4, X(b.to) - x); p.push(`<rect class="${b.cls}" x="${x}" y="${y + 5}" width="${f1(w)}" height="${RH - 10}" rx="4"/>${b.text ? `<text x="${f1(x + 8)}" y="${y + 21.5}">${esc(b.text)}</text>` : ''}`); }
+    for (const n of r.notes || []) p.push(`<text class="${n.cls || ''}" x="${f1(X(n.at) + 9)}" y="${y + 21.5}">${esc(n.text)}</text>`);
+  });
+  let h = axisY + 36;
+  if (o.strip) {
+    const ts = o.strip.tasks, pitch = (FX1 - FX0) / ts.length, y = h + 8;
+    p.push(`<text x="${FX0}" y="${h}">${esc(o.strip.label)}</text>`);
+    ts.forEach((t, i) => { const x = f1(FX0 + i * pitch); p.push(`<g><title>${esc(`${t.id} · ${t.kind}${t.private ? ' · private' : ''} · ${t.worse ? 'got worse' : 'still right'}`)}</title><rect class="${t.worse ? 'w' : 'k'}" x="${x}" y="${y}" width="${f1(pitch - 4)}" height="18" rx="3"/>${t.private ? `<circle class="dot" cx="${f1(x + (pitch - 4) / 2)}" cy="${y + 9}" r="3"/>` : ''}</g>`); });
+    for (let i = 0; i < ts.length;) { let j = i; while (j < ts.length && ts[j].kind === ts[i].kind) j++; p.push(`<text class="muted" x="${f1(FX0 + ((i + j) / 2) * pitch - 2)}" y="${y + 32}" text-anchor="middle">${esc(ts[i].kind)}</text>`); i = j; }
+    const ly = y + 50;
+    p.push(`<rect class="k" x="${FX0}" y="${ly - 10}" width="12" height="12" rx="2"/><text class="muted" x="${FX0 + 18}" y="${ly}">right</text><rect class="w" x="${FX0 + 72}" y="${ly - 10}" width="12" height="12" rx="2"/><text class="muted" x="${FX0 + 90}" y="${ly}">got worse</text><rect class="w" x="${FX0 + 176}" y="${ly - 10}" width="12" height="12" rx="2"/><circle class="dot" cx="${FX0 + 182}" cy="${ly - 4}" r="2.6"/><text class="muted" x="${FX0 + 194}" y="${ly}">private task</text>`);
+    h = ly + 10;
+  }
+  return `<svg class="fl" viewBox="0 0 ${FW} ${h}" role="img" aria-label="${esc(o.alt)}">${p.join('')}</svg>`;
+}
+function renderFailover() {
+  const s = summary();
+  if (!s || !S.opened || !S.opened.ok) { $('failDiagram').innerHTML = SEALING; return; }
+  const d = s.k4.drills[0], v = s.k4.sovereign, tasks = S.opened.bundle.tasks, A = s.models[0].alias;
+  const strip = (label, worse) => ({ label, tasks: tasks.map((t) => ({ id: t.id, kind: t.kind, private: !!t.private, worse: worse.includes(t.id) })) });
+  const sec = (ms) => (ms / 1000).toFixed(1) + ' s', gone = d.detectMs + (d.kernelMs || 0), total = (v.kernelMs || 0) + v.flight.ms;
+  const one = laneFigure({
+    tMax: d.switchMs * 1.45,
+    alt: `${A} goes quiet. The engine waits ${sec(d.detectMs)}, opens the signed bundle on ${d.to} in ${d.kernelMs} ms, and ${d.to} answers at ${sec(d.switchMs)}. Private work goes to ${d.toPrivate}. ${d.report.tasksWorse.length} of ${s.n} tasks got worse.`,
+    ticks: [{ t: 0, label: '0 s' }, { t: d.detectMs, label: sec(d.detectMs) }, { t: d.switchMs, label: sec(d.switchMs) }],
+    rows: [
+      { label: A, sub: 'cloud · lost', bars: [{ from: 0, to: d.detectMs, cls: 'r', text: 'no answer (simulated)' }] },
+      { label: 'the engine', sub: 'rehearsed plan', bars: [{ from: 0, to: d.detectMs, cls: 'g', text: `waits ${sec(d.detectMs)} (a setting)` }, { from: d.detectMs, to: gone, cls: 'c' }], notes: [{ at: gone, text: `plan + restore: ${d.kernelMs} ms` }] },
+      { label: d.to, sub: 'cloud · public', bars: [{ from: gone, to: d.switchMs, cls: 'c', text: 'public' }], notes: [{ at: d.switchMs, text: `first answer +${sec(d.switchMs)}`, cls: 'goodt' }] },
+      { label: d.toPrivate, sub: 'local · private', bars: [{ from: gone, to: d.switchMs, cls: 'c', text: 'private' }] },
+    ],
+    strip: strip(`After the outage: ${d.report.tasksWorse.length} of ${s.n} tasks got worse`, d.report.tasksWorse),
+  });
+  const two = laneFigure({
+    tMax: total * 1.4,
+    alt: `Every cloud provider is lost at once. The engine plans, restores and checks the memory in ${v.kernelMs} ms and moves all work to ${v.to}, a local model that had to load from disk. It answers at ${sec(total)}. Nothing is left unserved, and ${v.tasksWorse.length} of ${s.n} tasks got worse.`,
+    ticks: [{ t: 0, label: '0 s' }, { t: total, label: sec(total) }],
+    rows: [
+      { label: `${v.down.length} clouds`, sub: 'all lost at once', bars: [{ from: 0, to: total * 1.4, cls: 'r', text: `${v.down.join(', ')}: gone (simulated)` }] },
+      { label: 'the engine', sub: 'rehearsed plan', bars: [{ from: 0, to: v.kernelMs || 0, cls: 'c' }], notes: [{ at: v.kernelMs || 0, text: `plan + restore: ${v.kernelMs} ms` }] },
+      { label: v.to, sub: 'local · all work', bars: [{ from: v.kernelMs || 0, to: total, cls: 'g', text: 'loading the model from disk, then answering' }], notes: [{ at: total, text: `first answer +${sec(total)}`, cls: 'goodt' }] },
+    ],
+    strip: strip(`On ${v.to}: ${v.tasksWorse.length} of ${s.n} tasks got worse, 0 unserved`, v.tasksWorse),
+  });
+  const fig = (cap, svg) => `<figure class="fig"><figcaption>${cap}</figcaption><div class="sc">${svg}</div></figure>`;
+  $('failDiagram').innerHTML = fig(`<b>A. One provider lost.</b> The recorded outage: ${esc(A)} goes quiet, work moves to ${esc(d.to)}, private work stays on ${esc(d.toPrivate)}.`, one) + fig(`<b>B. Every cloud provider lost.</b> The local model takes everything: it starts slowly and is worse at ${v.tasksWorse.length} of ${s.n} tasks.`, two);
+}
+
+// ── a scrolling table or figure must be reachable from the keyboard: only those that actually scroll get a tab stop ──
+function focusScrollers() {
+  for (const el of document.querySelectorAll('.cut, .sc')) {
+    const scrolls = el.scrollWidth > el.clientWidth + 1, d = el.closest('details'), g = el.closest('.glass'), sum = (d && d.querySelector('summary')) || (g && g.querySelector('h3'));
+    if (scrolls) { el.setAttribute('tabindex', '0'); el.setAttribute('role', 'region'); el.setAttribute('aria-label', (sum ? sum.textContent.trim() : 'Table') + ' (scrolls sideways)'); }
+    else { el.removeAttribute('tabindex'); el.removeAttribute('role'); el.removeAttribute('aria-label'); }
+  }
 }
 
 // ── the tables behind it ──────────────────────────────────────────────────────────────────────────────────────────
@@ -237,5 +305,7 @@ const ready = (async () => {
   S.crystal = CRYSTAL.mount($('crystal'), { energy: 0.9 });
   if (S.crystal) { render(); S.crystal.onHover((i) => { const v = S.verdicts[i]; if (v) $('facet').innerHTML = `<b>${v.id} ${esc(v.name)}</b> · ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL, kept' : 'sealing now'} · ${esc(headline(v))}`; }); HOUSE.bindScroll(S.crystal, 0.9); }
   HOUSE.reveal(document); HOUSE.light(document);
+  if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  focusScrollers(); document.addEventListener('toggle', focusScrollers, true); if (typeof addEventListener === 'function') addEventListener('resize', focusScrollers);
 })();
 window.__build = { ready, S, render, tamper, ruleOnReply, runDrill, judgeAgain };

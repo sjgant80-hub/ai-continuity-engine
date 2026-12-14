@@ -18,7 +18,7 @@ export const KERNELS = [
   ['PROMPT', 'src/prompt.mjs'], ['MATRIX', 'src/matrix.mjs'], ['ROUTER_RULES', 'vendor/router/rules.mjs'], ['QUOTA', 'vendor/router/quota-law.mjs'], ['FAILOVER', 'src/failover.mjs'], ['CLAIMS', 'src/claims.mjs'], ['EXPOSURE', 'src/exposure.mjs'],
 ];
 // what bake() writes into the page: these ids, and every data-bind
-export const BAKED = ['facet', 'receipts', 'claimStack', 'trace', 'inflight', 'matrixTable', 'drillTable', 'receiptTable', 'organStack', 'gateTable', 'vanishBoxes', 'pendingNote', 'deptTrace', 'sovTrace', 'cascadeTable', 'wpFindings', 'expDestBox', 'specExample'];
+export const BAKED = ['facet', 'receipts', 'claimStack', 'trace', 'inflight', 'matrixTable', 'drillTable', 'receiptTable', 'organStack', 'gateTable', 'vanishBoxes', 'pendingNote', 'deptTrace', 'sovTrace', 'cascadeTable', 'wpFindings', 'expDestBox', 'specExample', 'failDiagram'];
 const LF = (s) => s.split('\r\n').join('\n');
 const nsOf = (spec, from) => {
   const name = spec.split('/').pop();
@@ -98,8 +98,14 @@ export async function bake(html, root = '.') {
   return out;
 }
 export async function page(root = '.') { return bake(build(root), root); }
+// worker(root) → sw.js: the service worker, built from page/sw.template.js with the rules of src/offline.mjs inlined
+export function worker(root = '.') {
+  const read = (p) => LF(readFileSync(`${root}/${p}`, 'utf8'));
+  return read('page/sw.template.js').replace('/*KERNEL*/', () => `// src/offline.mjs, inlined byte for byte (export removed)\n${body(read('src/offline.mjs'), 'src/offline.mjs').code}`);
+}
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   writeFileSync('index.html', await page());
-  console.log('index.html built and baked');
+  writeFileSync('sw.js', worker());
+  console.log('index.html built and baked; sw.js built');
 }
