@@ -45,3 +45,10 @@ too and is not a candidate.
   The time to switch to it on a laptop is not re-measured, and the sealed 46.4 s is for the untuned local model.
 - One tuning run per size, one seed. A second run could land a little differently.
 - No real customer, account or data was used.
+
+## Status (14 December 2026, 18:55 UTC): not run yet
+
+The tuning job was sent to the free GPU at about 15:00 UTC (bars above committed first, at a3b9f29). It sat QUEUED behind other
+jobs for the whole four-hour wait window and had not started when the window closed. **No tuned result exists.** The 15 of 24
+tasks worse, 12 contract checks broken and 0 of 3 in-flight requests right stay the only figures for the local fallback, and
+the page says so. When the job runs, this file will be updated with whatever it gives, against the bars above, pass or fail.
