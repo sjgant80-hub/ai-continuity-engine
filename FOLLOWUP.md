@@ -41,14 +41,29 @@ too and is not a candidate.
 - The tasks are made up, and the held-out ones come from the same generator as the training ones, with different customers, amounts,
   order numbers and memory. So it shows that a small model tuned on an operation's own kind of task can do that operation's tasks. It does
   not show that a small model is safe on tasks it was not tuned for.
-- The tuned model's replies were made on a free cloud GPU, not on the hardware a department would use. Quality is what is measured here.
+- The tuned model's replies were made on a rented consumer GPU (a 24 GB RTX 3090 on a rented cloud box), not on the hardware a department would use. Quality is what is measured here.
   The time to switch to it on a laptop is not re-measured, and the sealed 46.4 s is for the untuned local model.
 - One tuning run per size, one seed. A second run could land a little differently.
 - No real customer, account or data was used.
 
-## Status (14 December 2026, 18:55 UTC): not run yet
+## Status (14 December 2026, 19:25 UTC): run, and the bars pass
 
-The tuning job was sent to the free GPU at about 15:00 UTC (bars above committed first, at a3b9f29). It sat QUEUED behind other
-jobs for the whole four-hour wait window and had not started when the window closed. **No tuned result exists.** The 15 of 24
-tasks worse, 12 contract checks broken and 0 of 3 in-flight requests right stay the only figures for the local fallback, and
-the page says so. When the job runs, this file will be updated with whatever it gives, against the bars above, pass or fail.
+The free-GPU job never left its queue (it sat QUEUED for the whole four-hour window), so the same recipe, unchanged (r=16, alpha=32,
+lr 2e-4, 3 epochs, seed 7, the same 473 examples, the same 78 held-out prompts, greedy replies), was run on a rented RTX 3090.
+The only differences from the queued job: the working folder, adapters saved, and the two public base models fetched file by file
+because the host's shared address was rate limited by the model hub's API. Training took about 5 minutes for the smaller size and
+8 for the larger; the whole rented session, set-up and a failed first host included, cost about 14 US cents at the rented rate. The sealed deriver (`node scripts/followup.mjs make`)
+then judged the replies with the sealed code, unchanged. Files: data/followup/ (replies, provenance, followup.json).
+
+| | untuned local-b (sealed run) | tuned larger (local-t, the candidate) | tuned smaller (local-s, not a candidate) |
+|---|---|---|---|
+| tasks served | 24 | 24 | 24 |
+| tasks right | n/a (served all 24) | 24 of 24 | 23 of 24 |
+| tasks worse than the cloud run | 15 of 24 | **0 of 24** | 1 of 24 |
+| contract checks broken | 12 | **0** | 0 |
+| in-flight requests right, state carried | 0 of 3 | **3 of 3** | 3 of 3 |
+
+F1 pass (0 < 15). F2 pass (0 < 12). F3 pass (3 >= 2). F4 pass (0 of 473 training examples equal a held-out request; checked by
+test/tune.test.mjs). "Fixed", the stated aim, was reached on these made-up tasks for the larger size: 0 of 24 worse, 0 contract checks
+broken, 3 of 3. This is what the caveats above are for: the held-out tasks come from the same generator as the training ones, one run
+per size, one seed, and it says nothing about tasks the model was not tuned for. The sealed claims K1 to K4 are untouched.

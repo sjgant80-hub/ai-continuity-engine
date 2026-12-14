@@ -1,0 +1,33 @@
+{
+ "started": "2026-12-14T19:06:04.111064Z",
+ "finished": "2026-12-14T19:21:08.495844Z",
+ "gpu": "NVIDIA GeForce RTX 3090",
+ "trainSha": "f4950433d2b26ab7eac9dcb6cca0c58cf0fbf1ebd866bc88c89ec343677ee614",
+ "promptsSha": "c09a0c6d3332724f74249dae8664ce1102260d38de121ef189b7a27095e1ea59",
+ "cfg": {
+  "r": 16,
+  "alpha": 32,
+  "lr": 0.0002,
+  "epochs": 3,
+  "accum": 8,
+  "max_len": 1024,
+  "seed": 7
+ },
+ "trainExamples": 473,
+ "bases": {
+  "small": {
+   "train_seconds": 283,
+   "loss_first": 2.7273,
+   "loss_last": 0,
+   "answer_seconds": 61,
+   "max_tokens_seen": 566
+  },
+  "large": {
+   "train_seconds": 476,
+   "loss_first": 2.986,
+   "loss_last": 0,
+   "answer_seconds": 78,
+   "max_tokens_seen": 566
+  }
+ }
+}

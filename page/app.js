@@ -5,7 +5,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 const getJSON = async (p) => { try { const r = await fetch(p, { cache: 'no-cache' }); return r.ok ? await r.json() : null; } catch { return null; } };
 const getText = async (p) => { try { const r = await fetch(p, { cache: 'no-cache' }); return r.ok ? await r.text() : null; } catch { return null; } };
 const SEALING = '<span class="tag gd">sealing now</span>';
-const S = { run: null, rows: null, bundle: null, gates: null, opened: null, verdicts: [], crystal: null };
+const S = { run: null, rows: null, bundle: null, gates: null, opened: null, verdicts: [], crystal: null, tune: null };
 const SIGNING_SEED = 'ai-continuity-engine demo signing seed (public, synthetic)', OTHER_SEED = 'someone else\'s key';
 const ANCHOR = WOTS.keyId(SIGNING_SEED, 0);
 const fmtS = (ms) => (ms == null ? 'no timing' : (ms / 1000).toFixed(ms >= 10000 ? 0 : 1) + ' s');
@@ -50,7 +50,7 @@ function render() {
   const n = (p) => S.verdicts.filter((v) => v.pass === p).length;
   $('facet').innerHTML = S.run ? `${n(true)} claims passed · ${n(false)} failed and kept · ${n(null)} waiting · hover or touch the crystal to read a claim` : 'Sealing now · the gold faces are its claims';
   if (S.crystal) S.crystal.setFaces(Array.from({ length: 32 }, (_, i) => (S.verdicts[i] ? (S.verdicts[i].pass === true ? 1 : S.verdicts[i].pass === false ? 3 : 2) : 0)));
-  renderTrace(); renderFailover(); renderTables(); renderBlueprint(); renderBoxes(); renderDepartment(); renderExposure(); renderSpec();
+  renderTrace(); renderFailover(); renderTables(); renderBlueprint(); renderBoxes(); renderDepartment(); renderTune(); renderExposure(); renderSpec();
 }
 
 // ── how it works: the first drill, as it ran ──────────────────────────────────────────────────────────────────────
@@ -280,6 +280,22 @@ function runDrill() {
   const plain = FAILOVER.plainFallback(ladder, down), cls = Object.fromEntries(ladder.map((p) => [p.alias, p.class])), priv = tasks.filter((t) => t.private).length;
   $('drillOut').innerHTML = `<p class="mono">${FAILOVER.lines(r).map(esc).join('<br>')}</p><p class="mono">A plain fallback would send everything to ${plain ? esc(plain) + ' (' + esc(cls[plain]) + ')' : 'nowhere'}, whatever it is, with no memory; its own check is only that a reply came back.${plain && cls[plain] === 'cloud' ? ` It would send ${priv} private tasks outside.` : ''}</p>`;
 }
+// ── the follow-up: a tuned local fallback, a second measurement made after the sealed run (bars in FOLLOWUP.md, written first) ──
+function renderTune() {
+  const t = S.tune;
+  if (!t || !t.sizes || !t.sizes.large || !t.bars) { $('tuneOut').innerHTML = 'Not measured yet. The tuned-fallback follow-up has no recorded result.'; return; }
+  const u = t.untuned, L = t.sizes.large, Sm = t.sizes.small, b = t.bars, all = b.F1.pass && b.F2.pass && b.F3.pass;
+  const row = (name, x) => `<tr><td>${esc(name)}</td><td>${x.right} of ${x.of}</td><td>${x.sovereign.tasksWorse.length} of ${x.of}</td><td>${x.sovereign.contractsWorse.length}</td><td>${x.sovereign.inflight.carried} of ${x.sovereign.inflight.n}</td></tr>`;
+  const bar = (id, label, v) => `<li><b>${id}</b> ${esc(label)}: got ${esc(v.got)}, <span class="${v.pass ? 'pass' : 'fail'}">${v.pass ? 'pass' : 'FAIL'}</span></li>`;
+  const clean = L.sovereign.tasksWorse.length === 0 && L.sovereign.contractsWorse.length === 0 && L.sovereign.inflight.carried === L.sovereign.inflight.n;
+  $('tuneOut').innerHTML = `<p><span class="${all ? 'pass' : 'fail'}">${all ? 'The three bars written first all pass.' : 'At least one bar written first FAILED. The page keeps it red.'}</span> This is <b>not</b> one of the four sealed claims; those stay exactly as sealed. With every cloud provider gone, the untuned local fallback got ${u.tasksWorse} of 24 tasks worse, broke ${u.contractsWorse} contract checks and carried ${u.inflightCarried} of ${u.inflightN} in-flight requests. Here a small open-weight model was tuned on 473 made-up examples from 16 other made-up worlds (${esc(String(t.sizes.large.tuning.gpu || 'a rented GPU'))}, public data only), and the sealed code judged it again, unchanged.</p>`
+    + `<div class="cut"><table><thead><tr><th>Local fallback</th><th>Tasks right</th><th>Tasks worse</th><th>Contract checks broken</th><th>In-flight carried</th></tr></thead><tbody>`
+    + `<tr><td>untuned (sealed run)</td><td>served all 24</td><td>${u.tasksWorse} of 24</td><td>${u.contractsWorse}</td><td>${u.inflightCarried} of ${u.inflightN}</td></tr>`
+    + row('tuned, larger size (the candidate)', L) + (Sm ? row('tuned, smaller size (not a candidate)', Sm) : '') + `</tbody></table></div>`
+    + `<ul class="steps">${bar('F1', 'fewer than 15 of 24 tasks worse', b.F1)}${bar('F2', 'fewer than 12 contract checks broken', b.F2)}${bar('F3', 'at least 2 of 3 in-flight requests right with the state carried', b.F3)}<li><b>F4</b> no training example equals a held-out request: checked by test/tune.test.mjs and recorded in data/tune/meta.json (0 of 473; 87 were dropped for being equal).</li></ul>`
+    + `<p>${clean ? 'Read plainly: on these made-up tasks the tuned fallback lost nothing against the cloud run (0 of 24 worse, 0 contract checks broken, 3 of 3 carried).' : 'Read plainly: the tuned fallback is better than the untuned one but still loses something; the table says what.'} ${Sm && Sm.sovereign.tasksWorse.length ? `The smaller size did not get there (${Sm.sovereign.tasksWorse.length} of 24 worse).` : ''}</p>`
+    + `<p><b>What this does not show.</b> The tasks are made up, and the held-out ones come from the same generator as the training ones, with different customers, amounts, order numbers and memory. So it shows a small model tuned on an operation's own kind of task can do that operation's tasks; it does not show a small model is safe on tasks it was not tuned for. One tuning run per size, one seed. The replies came from a rented consumer GPU, not the hardware a department would use, so the switch time on a laptop is not re-measured (the sealed 46.4 s is for the untuned local model). No real customer, account or data was used.</p>`;
+}
 function judgeAgain() {
   const again = CLAIMS.verdicts(S.run);
   $('judgeOut').innerHTML = S.run ? `<span class="pass">Judged again here.</span> ${again.map((v) => `${v.id} ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL' : 'pending'}`).join(', ')}` : 'There is no recorded run yet: every claim is pending.';
@@ -290,6 +306,7 @@ const ready = (async () => {
   if (published && published.run) {
     [S.run, S.rows, S.bundle, S.gates] = await Promise.all([getJSON('data/run.json'), getJSON('data/rows.json'), getText('data/bundle.json'), getJSON('data/gates.json')]);
   } else S.gates = await getJSON('data/gates.json');
+  S.tune = await getJSON('data/followup/followup.json');
   await openBundle();
   render();
   pickReply();

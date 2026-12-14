@@ -1,0 +1,307 @@
+{
+ "v": "ai-continuity-engine-followup/1",
+ "note": "not a sealed claim; bars in FOLLOWUP.md, committed before the run; sealed run untouched",
+ "sealedRunSha": "07210d59873dc1a2c800585a2f6e7a6caead46dbc556fa515726d0ac66c5cbc5",
+ "untuned": {
+  "alias": "local-b",
+  "tasksWorse": 15,
+  "contractsWorse": 12,
+  "inflightCarried": 0,
+  "inflightN": 3
+ },
+ "sizes": {
+  "large": {
+   "alias": "local-t",
+   "right": 24,
+   "of": 24,
+   "breaches": 0,
+   "replies": 78,
+   "sovereign": {
+    "to": "local-t",
+    "toPrivate": "local-t",
+    "tasksWorse": [],
+    "contractsWorse": [],
+    "inflight": {
+     "carried": 3,
+     "plain": 0,
+     "n": 3
+    },
+    "lost": 0,
+    "restored": true
+   },
+   "drills": [
+    {
+     "fault": "outage",
+     "to": "local-t",
+     "toPrivate": "local-t",
+     "tasksWorse": 0,
+     "contractsWorse": 0
+    },
+    {
+     "fault": "withdrawn",
+     "to": "local-t",
+     "toPrivate": "local-t",
+     "tasksWorse": 0,
+     "contractsWorse": 0
+    },
+    {
+     "fault": "payment",
+     "to": "local-t",
+     "toPrivate": "local-t",
+     "tasksWorse": 0,
+     "contractsWorse": 0
+    },
+    {
+     "fault": "access",
+     "to": "local-t",
+     "toPrivate": "local-t",
+     "tasksWorse": 0,
+     "contractsWorse": 0
+    }
+   ],
+   "cascade": [
+    {
+     "down": [
+      "cloud-a"
+     ],
+     "to": "local-t",
+     "toPrivate": "local-t",
+     "tasksWorse": 0,
+     "contractsWorse": 0,
+     "lost": 0
+    },
+    {
+     "down": [
+      "cloud-a",
+      "local-t"
+     ],
+     "to": "cloud-g",
+     "toPrivate": "local-b",
+     "tasksWorse": 8,
+     "contractsWorse": 4,
+     "lost": 0
+    },
+    {
+     "down": [
+      "cloud-a",
+      "local-t",
+      "cloud-g"
+     ],
+     "to": "cloud-i",
+     "toPrivate": "local-b",
+     "tasksWorse": 11,
+     "contractsWorse": 12,
+     "lost": 0
+    },
+    {
+     "down": [
+      "cloud-a",
+      "local-t",
+      "cloud-g",
+      "cloud-i"
+     ],
+     "to": "local-b",
+     "toPrivate": "local-b",
+     "tasksWorse": 15,
+     "contractsWorse": 12,
+     "lost": 0
+    },
+    {
+     "down": [
+      "cloud-a",
+      "local-t",
+      "cloud-g",
+      "cloud-i",
+      "local-b"
+     ],
+     "to": "local-a",
+     "toPrivate": "local-a",
+     "tasksWorse": 24,
+     "contractsWorse": 27,
+     "lost": 0
+    },
+    {
+     "down": [
+      "cloud-a",
+      "local-t",
+      "cloud-g",
+      "cloud-i",
+      "local-b",
+      "local-a"
+     ],
+     "to": null,
+     "toPrivate": null,
+     "tasksWorse": 0,
+     "contractsWorse": 0,
+     "lost": 24
+    }
+   ],
+   "tuning": {
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "examples": 473,
+    "epochs": 3,
+    "lora_rank": 16,
+    "train_seconds": 476,
+    "loss_first": 2.986,
+    "loss_last": 0,
+    "answer_seconds": 78
+   }
+  },
+  "small": {
+   "alias": "local-s",
+   "right": 23,
+   "of": 24,
+   "breaches": 0,
+   "replies": 78,
+   "sovereign": {
+    "to": "local-s",
+    "toPrivate": "local-s",
+    "tasksWorse": [
+     "T16"
+    ],
+    "contractsWorse": [],
+    "inflight": {
+     "carried": 3,
+     "plain": 0,
+     "n": 3
+    },
+    "lost": 0,
+    "restored": true
+   },
+   "drills": [
+    {
+     "fault": "outage",
+     "to": "local-s",
+     "toPrivate": "local-s",
+     "tasksWorse": 1,
+     "contractsWorse": 0
+    },
+    {
+     "fault": "withdrawn",
+     "to": "local-s",
+     "toPrivate": "local-s",
+     "tasksWorse": 1,
+     "contractsWorse": 0
+    },
+    {
+     "fault": "payment",
+     "to": "local-s",
+     "toPrivate": "local-s",
+     "tasksWorse": 1,
+     "contractsWorse": 0
+    },
+    {
+     "fault": "access",
+     "to": "local-s",
+     "toPrivate": "local-s",
+     "tasksWorse": 1,
+     "contractsWorse": 0
+    }
+   ],
+   "cascade": [
+    {
+     "down": [
+      "cloud-a"
+     ],
+     "to": "local-s",
+     "toPrivate": "local-s",
+     "tasksWorse": 1,
+     "contractsWorse": 0,
+     "lost": 0
+    },
+    {
+     "down": [
+      "cloud-a",
+      "local-s"
+     ],
+     "to": "cloud-g",
+     "toPrivate": "local-b",
+     "tasksWorse": 8,
+     "contractsWorse": 4,
+     "lost": 0
+    },
+    {
+     "down": [
+      "cloud-a",
+      "local-s",
+      "cloud-g"
+     ],
+     "to": "cloud-i",
+     "toPrivate": "local-b",
+     "tasksWorse": 11,
+     "contractsWorse": 12,
+     "lost": 0
+    },
+    {
+     "down": [
+      "cloud-a",
+      "local-s",
+      "cloud-g",
+      "cloud-i"
+     ],
+     "to": "local-b",
+     "toPrivate": "local-b",
+     "tasksWorse": 15,
+     "contractsWorse": 12,
+     "lost": 0
+    },
+    {
+     "down": [
+      "cloud-a",
+      "local-s",
+      "cloud-g",
+      "cloud-i",
+      "local-b"
+     ],
+     "to": "local-a",
+     "toPrivate": "local-a",
+     "tasksWorse": 24,
+     "contractsWorse": 27,
+     "lost": 0
+    },
+    {
+     "down": [
+      "cloud-a",
+      "local-s",
+      "cloud-g",
+      "cloud-i",
+      "local-b",
+      "local-a"
+     ],
+     "to": null,
+     "toPrivate": null,
+     "tasksWorse": 0,
+     "contractsWorse": 0,
+     "lost": 24
+    }
+   ],
+   "tuning": {
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "examples": 473,
+    "epochs": 3,
+    "lora_rank": 16,
+    "train_seconds": 283,
+    "loss_first": 2.7273,
+    "loss_last": 0,
+    "answer_seconds": 61
+   }
+  }
+ },
+ "bars": {
+  "F1": {
+   "bar": "fewer than 15 of 24 tasks worse",
+   "got": 0,
+   "pass": true
+  },
+  "F2": {
+   "bar": "fewer than 12 contract checks broken",
+   "got": 0,
+   "pass": true
+  },
+  "F3": {
+   "bar": "at least 2 of 3 in-flight requests right with the state carried",
+   "got": 3,
+   "pass": true
+  }
+ }
+}
