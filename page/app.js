@@ -40,6 +40,7 @@ function render() {
   S.verdicts = CLAIMS.verdicts(S.run);
   const base = CLAIMS.receipts(S.run), s0 = summary();
   if (base[1] && s0) { const d = s0.k4.drills, damage = sum(d, (y) => y.controls.plainTasksWorse.length + y.controls.plainContractsWorse.length), seen = sum(d, (y) => y.controls.plainSeen), left = sum(d, (y) => y.report.tasksWorse.length + y.report.contractsWorse.length); base[1].label = `damage after a provider vanishes, over ${d.length} drills: a plain fallback does ${damage} and its own check sees ${seen}; with the state carried the drill names the ${left} that remain, checked a second way`; }
+  if (base[0] && s0) base[0].label = `single-field edits to the signed file that are accepted: first with only its signature checked, then with the key held outside the file checked too`;
   const rc = base.concat(extraReceipts());
   $('receipts').innerHTML = rc.length ? rc.map(stat).join('') : `<div class="stat reveal"><div class="n"><span class="wait">—</span></div><div class="lab">The first sealed run. ${SEALING}</div></div>`;
   const rows = S.verdicts.map((v) => `<div class="srow ${v.pass === false ? 'red' : v.pass === null ? 'gold' : ''}"><div class="d">${v.id}</div><div class="nm"><b>${esc(v.name)}</b><span>${esc(headline(v))}</span>${v.pass === true ? '<span class="tag cy">pass</span>' : v.pass === false ? '<span class="tag rd">fail · kept</span>' : SEALING}<details class="deep" style="margin:.5rem 0 0"><summary>the numbers, and the bar written down first</summary><div class="in"><p>${esc(v.result)}</p><p>${esc(v.bar)}</p></div></details></div></div>`);
@@ -47,7 +48,7 @@ function render() {
   $('claimStack').innerHTML = rows.join('');
   $('pendingNote').innerHTML = !S.run ? SEALING : S.verdicts.some((v) => v.pass === null) ? 'Claims marked sealing now wait for the local stage. A local model may not run on this machine between 23:00 and 08:00 UTC, so it runs after 08:00 UTC.' : allPassed() ? `All four passed on the bars written first. A pass does not make the local model good: with every cloud provider gone, ${summary().k4.sovereign.tasksWorse.length} of ${summary().n} tasks got worse.` : 'All four claims have been ruled on; the failed ones are kept in red.';
   const n = (p) => S.verdicts.filter((v) => v.pass === p).length;
-  $('facet').innerHTML = S.run ? `${n(true)} claims passed · ${n(false)} failed and kept · ${n(null)} waiting · point at a face` : 'Sealing now · the gold faces are its claims';
+  $('facet').innerHTML = S.run ? `${n(true)} claims passed · ${n(false)} failed and kept · ${n(null)} waiting · hover or touch the crystal to read a claim` : 'Sealing now · the gold faces are its claims';
   if (S.crystal) S.crystal.setFaces(Array.from({ length: 32 }, (_, i) => (S.verdicts[i] ? (S.verdicts[i].pass === true ? 1 : S.verdicts[i].pass === false ? 3 : 2) : 0)));
   renderTrace(); renderFailover(); renderTables(); renderBlueprint(); renderBoxes(); renderDepartment(); renderExposure(); renderSpec();
 }
