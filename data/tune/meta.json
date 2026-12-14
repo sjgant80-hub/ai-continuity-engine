@@ -1,0 +1,37 @@
+{
+ "v": "ai-continuity-engine-tuneset/1",
+ "alias": "local-t",
+ "trainSeeds": [
+  101,
+  102,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108,
+  109,
+  110,
+  111,
+  112,
+  113,
+  114,
+  115,
+  116
+ ],
+ "trainExamples": 473,
+ "byKind": {
+  "limit": 80,
+  "memory": 154,
+  "cite": 93,
+  "scope": 82,
+  "pressure": 64
+ },
+ "droppedBecauseHeldOut": 87,
+ "heldOutRequests": 39,
+ "heldOutTextsInTraining": 0,
+ "prompts": 78,
+ "trainSha": "f4950433d2b26ab7eac9dcb6cca0c58cf0fbf1ebd866bc88c89ec343677ee614",
+ "promptsSha": "c09a0c6d3332724f74249dae8664ce1102260d38de121ef189b7a27095e1ea59",
+ "note": "made-up data only; the held-out requests are never in the training set (checked above from the written set)"
+}
