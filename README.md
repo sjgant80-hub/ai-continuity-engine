@@ -18,6 +18,8 @@ before the run: [CLAIMS.md](CLAIMS.md), [SEAL.json](SEAL.json).
 | K3 | the same suite on 3 or more models, a capability matrix per task and per contract, dated receipts, a drift check |
 | K4 | four ways a provider vanishes, a switch inside the time bar, the state carried, a degradation report; a plain fallback misses it |
 
+All four claims were ruled on after the sealed run (the cloud stage on 10 Dec 2026 00:06 UTC, the local stage the same day after 08:00 UTC): K1 to K4 pass. A pass is not a promise that a local model is good: with every cloud provider gone, the work moved to a local model in 46 s with nothing unserved, and 15 of the 24 tasks got worse. The report says so; that is what it is for. The page has the worked example, the numbers and the limits.
+
 ## Re-run it
 
 ```
@@ -30,7 +32,7 @@ node scripts/gates.mjs --witness <witness.mjs> --check   # the mutation gate, ev
 ## What is in it
 
 - `src/` the kernels, each mutation-gated: `answer` (the one answer format and parser), `contracts`, `synth` (a made-up
-  refunds desk), `bundle`, `edit` (the single-field adversary), `prompt`, `matrix`, `failover`, `run`, `claims`
+  refunds desk), `bundle`, `edit` (the single-field adversary), `prompt`, `matrix`, `failover`, `run`, `claims`, `exposure` (what a bad day costs, from your own figures)
 - `vendor/` copied byte for byte and pinned in `vendor/PROVENANCE.json`: the learned-state ledger and the roll engine
   (from `git-revert-for-ai`), the rotation law and the fail-closed privacy rule of the estate's router (pure functions,
   no key, no address), and LIGHT's SHA-256. LIGHT's dictionary is not vendored.

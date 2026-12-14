@@ -15,10 +15,10 @@ export const KERNELS = [
   ['CRYSTAL', 'vendor/house/crystal.js'], ['HOUSE', 'vendor/house/house.js'], ['SHA256', 'vendor/light/sha256.mjs'], ['HASH', 'src/hash.mjs'], ['WOTS', 'src/wots.mjs'],
   ['GENOME_SPEC', 'vendor/organs/genome-spec.mjs'], ['ROLL', 'vendor/organs/roll.mjs'], ['ESCROW', 'vendor/organs/escrow.mjs'], ['LEARNED', 'src/learned-checkpoint.mjs'],
   ['ANSWER', 'src/answer.mjs'], ['CONTRACTS', 'src/contracts.mjs'], ['SYNTH', 'src/synth.mjs'], ['EDIT', 'src/edit.mjs'], ['BUNDLE', 'src/bundle.mjs'],
-  ['PROMPT', 'src/prompt.mjs'], ['MATRIX', 'src/matrix.mjs'], ['ROUTER_RULES', 'vendor/router/rules.mjs'], ['QUOTA', 'vendor/router/quota-law.mjs'], ['FAILOVER', 'src/failover.mjs'], ['CLAIMS', 'src/claims.mjs'],
+  ['PROMPT', 'src/prompt.mjs'], ['MATRIX', 'src/matrix.mjs'], ['ROUTER_RULES', 'vendor/router/rules.mjs'], ['QUOTA', 'vendor/router/quota-law.mjs'], ['FAILOVER', 'src/failover.mjs'], ['CLAIMS', 'src/claims.mjs'], ['EXPOSURE', 'src/exposure.mjs'],
 ];
 // what bake() writes into the page: these ids, and every data-bind
-export const BAKED = ['facet', 'receipts', 'claimStack', 'trace', 'inflight', 'matrixTable', 'drillTable', 'receiptTable', 'organStack', 'gateTable', 'vanishBoxes', 'pendingNote'];
+export const BAKED = ['facet', 'receipts', 'claimStack', 'trace', 'inflight', 'matrixTable', 'drillTable', 'receiptTable', 'organStack', 'gateTable', 'vanishBoxes', 'pendingNote', 'deptTrace', 'sovTrace', 'cascadeTable', 'wpFindings', 'expDestBox', 'specExample'];
 const LF = (s) => s.split('\r\n').join('\n');
 const nsOf = (spec, from) => {
   const name = spec.split('/').pop();

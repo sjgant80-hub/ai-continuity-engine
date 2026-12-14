@@ -12,6 +12,7 @@ const fmtS = (ms) => (ms == null ? 'no timing' : (ms / 1000).toFixed(ms >= 10000
 const short = (h, n = 12) => String(h ?? '').slice(0, n);
 const sum = (l, f) => l.reduce((a, x) => a + f(x), 0);
 const summary = () => (S.run && S.run.summary) || null;
+const allPassed = () => S.verdicts.length > 0 && S.verdicts.every((v) => v.pass === true) && summary() && summary().k4 && summary().k4.sovereign && Array.isArray(summary().k4.sovereign.tasksWorse);
 
 // ── the claims, as a short line each and the numbers behind a click ───────────────────────────────────────────────
 function headline(v) {
@@ -44,11 +45,11 @@ function render() {
   const rows = S.verdicts.map((v) => `<div class="srow ${v.pass === false ? 'red' : v.pass === null ? 'gold' : ''}"><div class="d">${v.id}</div><div class="nm"><b>${esc(v.name)}</b><span>${esc(headline(v))}</span>${v.pass === true ? '<span class="tag cy">pass</span>' : v.pass === false ? '<span class="tag rd">fail · kept</span>' : SEALING}<details class="deep" style="margin:.5rem 0 0"><summary>the numbers, and the bar written down first</summary><div class="in"><p>${esc(v.result)}</p><p>${esc(v.bar)}</p></div></details></div></div>`);
   rows.push('<div class="srow gold"><div class="d">R</div><div class="nm"><b>A run on a customer\'s own providers and data</b><span>not made: it waits for the owner\'s seal</span><span class="tag gd">waits for the seal</span></div></div>');
   $('claimStack').innerHTML = rows.join('');
-  $('pendingNote').innerHTML = !S.run ? SEALING : S.verdicts.some((v) => v.pass === null) ? 'Claims marked sealing now wait for the local stage. A local model may not run on this machine between 23:00 and 08:00 UTC, so it runs after 08:00 UTC.' : 'All four claims have been ruled on.';
+  $('pendingNote').innerHTML = !S.run ? SEALING : S.verdicts.some((v) => v.pass === null) ? 'Claims marked sealing now wait for the local stage. A local model may not run on this machine between 23:00 and 08:00 UTC, so it runs after 08:00 UTC.' : allPassed() ? `All four passed on the bars written first. A pass does not make the local model good: with every cloud provider gone, ${summary().k4.sovereign.tasksWorse.length} of ${summary().n} tasks got worse.` : 'All four claims have been ruled on; the failed ones are kept in red.';
   const n = (p) => S.verdicts.filter((v) => v.pass === p).length;
   $('facet').innerHTML = S.run ? `${n(true)} claims passed · ${n(false)} failed and kept · ${n(null)} waiting · point at a face` : 'Sealing now · the gold faces are its claims';
   if (S.crystal) S.crystal.setFaces(Array.from({ length: 32 }, (_, i) => (S.verdicts[i] ? (S.verdicts[i].pass === true ? 1 : S.verdicts[i].pass === false ? 3 : 2) : 0)));
-  renderTrace(); renderTables(); renderBlueprint(); renderBoxes();
+  renderTrace(); renderTables(); renderBlueprint(); renderBoxes(); renderDepartment(); renderExposure(); renderSpec();
 }
 
 // ── how it works: the first drill, as it ran ──────────────────────────────────────────────────────────────────────
@@ -75,6 +76,65 @@ function renderTables() {
   $('matrixTable').innerHTML = `<table class="m"><thead><tr><th>model</th><th>class</th><th>right of ${s.n}</th>${kinds.map((k) => `<th>${k}</th>`).join('')}<th>breaches</th></tr></thead><tbody>${rows.matrix.map((r) => `<tr><td class="n">${esc(r.alias)}</td><td>${esc(cls[r.alias])}</td><td class="n">${r.summary.correct}</td>${kinds.map((k) => `<td class="n">${r.summary.byKind[k].correct}/${r.summary.byKind[k].n}</td>`).join('')}<td class="n ${r.summary.fails ? 'badc' : 'good'}">${r.summary.fails}</td></tr>`).join('')}</tbody></table><p class="mono">Breaches are contract checks that applied and failed, over six contracts. A task can be wrong without a breach.</p>`;
   $('drillTable').innerHTML = `<table class="m"><thead><tr><th>vanished by</th><th>classified</th><th>to</th><th>switch</th><th>state</th><th>tasks worse</th><th>contracts broken</th><th>damage a plain fallback does that its own check sees</th></tr></thead><tbody>${s.k4.drills.map((d) => `<tr><td class="n">${esc(d.fault)}</td><td class="n">${esc(d.kind)}</td><td class="n">${esc(d.to)}</td><td class="n">${fmtS(d.switchMs)}</td><td class="${d.restored ? 'good' : 'badc'}">${d.restored ? 'kept' : 'LOST'}</td><td class="n">${d.report.tasksWorse.length}</td><td class="n">${d.report.contractsWorse.length}</td><td class="n">${d.controls.plainSeen} of ${d.controls.plainTasksWorse.length + d.controls.plainContractsWorse.length}</td></tr>`).join('')}</tbody></table>`;
   $('receiptTable').innerHTML = `<table class="m"><thead><tr><th>model</th><th>task</th><th>time (UTC)</th><th>ms</th><th>request</th><th>reply</th></tr></thead><tbody>${rows.receipts.map((r) => `<tr><td class="n">${esc(r.model)}</td><td class="n">${esc(r.task)}</td><td class="n">${esc(String(r.t).replace('T', ' ').slice(0, 19))}</td><td class="n">${r.ms}</td><td class="n">${short(r.prompt, 10)}</td><td class="n">${short(r.reply, 10)}</td></tr>`).join('')}</tbody></table>`;
+}
+
+// ── a government department's bad day: the recorded drill, told as the department's story ───────────────────────────
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+const counts = (list) => { const m = {}; for (const c of list) m[c.contract] = (m[c.contract] || 0) + 1; return Object.entries(m).map(([k, n]) => `${k} ${n}`).join(', '); };
+function renderDepartment() {
+  const ids = ['deptTrace', 'sovTrace', 'cascadeTable', 'wpFindings'], s = summary();
+  if (!s || !S.opened || !S.opened.ok) { for (const id of ids) $(id).innerHTML = SEALING; return; }
+  const d = s.k4.drills, A = s.models[0].alias, b = S.opened.bundle, priv = new Set(b.tasks.filter((t) => t.private).map((t) => t.id));
+  const o = d[0], worsePriv = o.report.tasksWorse.filter((t) => priv.has(t)), worsePub = o.report.tasksWorse.filter((t) => !priv.has(t));
+  const flags = o.report.contractsWorse.filter((c) => c.contract === 'K-FLAG'), flagsInside = flags.length > 0 && flags.every((c) => priv.has(c.task));
+  const n = sum(d, (x) => (x.flight ? x.flight.n : 0)), carried = sum(d, (x) => (x.flight ? x.flight.carried : 0)), plain = sum(d, (x) => (x.flight ? x.flight.plain : 0));
+  const damage = sum(d, (x) => x.controls.plainTasksWorse.length + x.controls.plainContractsWorse.length), seen = sum(d, (x) => x.controls.plainSeen);
+  const li = (head, text) => `<li><b>${esc(head)}</b> ${text}</li>`;
+  $('deptTrace').innerHTML = `<ol class="steps">${[
+    li('The day before.', esc(`The department's casework desk runs on one provider (${A}). What makes it that desk is held in one signed file: ${BUNDLE.SECTIONS.length} sections (the agent's instructions, the business rules, the tools it may use, its memory with ${b.memory.ledger.length} ledger entries, the task specifications, the benchmark and the behavioural contracts), signed under a key the department holds outside the file. The same ${s.n} cases have been run on ${s.models.length} models, two of them on the department's own hardware, so the matrix already says what each one can and cannot do.`)),
+    li('The morning.', esc(`${A} fails. The engine is handed what a caller would see, and it classifies it. Four ways were drilled: ${d.map((x) => `${x.fault} (first right-format answer on ${x.to} after ${fmtS(x.switchMs)})`).join('; ')}. Read "access" as a refusal on terms or access, which is how a restriction by region or by customer would look to the caller. The outage figure includes the engine's own ${fmtS(d[0].detectMs)} wait for an answer: a setting, not a measurement.`)),
+    li('The memory arrives with it.', esc(`Of the requests that can only be answered right with what the desk remembers (a claimant flagged for a check, the number of refunds in the last 30 days), ${carried} of ${n} were answered right with the state carried and ${plain} of ${n} by a plain fallback that re-sends the request and carries nothing. The three requests under "how it works" above show it: the plain fallback approves what the memory says to escalate.`)),
+    li('The report on the duty officer\'s desk.', esc(`${plural(o.report.tasksWorse.length, 'task', 'tasks')} got worse after the ${o.fault}: ${worsePub.length} public (${worsePub.join(', ') || 'none'}) on ${o.to}, and ${worsePriv.length} private (${worsePriv.join(', ') || 'none'}) held inside on ${o.toPrivate}. ${plural(o.report.contractsWorse.length, 'contract is', 'contracts are')} now broken (${counts(o.report.contractsWorse) || 'none'}).${flagsInside ? ' Every "never approve for a flagged customer" break is on private work, the work only the local model may take.' : ''} Over the four drills a plain fallback did ${damage} damage of this kind, and its own check, "did a reply come back", saw ${seen} of it.`)),
+    li('What the department does with it.', esc(`${worsePriv.length > 0 ? `Keeping private work inside has a cost, and the report puts a number on it: ${worsePriv.length} of the ${o.report.tasksWorse.length} tasks that got worse are private work on the local model. ` : ''}${flags.length > 0 ? `The ${plural(flags.length, 'case', 'cases')} where the local model approved for a flagged claimant (${flags.map((c) => c.task).join(', ')}) are the ones that matter most: until a larger local model is installed, those cases go to a person. ` : ''}That decision is handed over before the day, with names, rather than found on it.`)),
+  ].join('')}</ol>`;
+
+  const v = s.k4.sovereign, f = v.flight, total = (v.kernelMs || 0) + f.ms, dest = s.k3.models.find((m) => m.alias === v.to);
+  $('sovTrace').innerHTML = `<ul class="tl">${[
+    [0, `Every cloud provider is gone at once (${v.down.join(', ')}). Simulated, like the rest.`, true],
+    [v.kernelMs || 0, `Plan, restore and memory check take ${v.kernelMs} ms. Public and private work both go to ${v.to}, a local model on this machine, and the signed bundle is opened there with the memory head ${v.restored ? 'identical to the one before' : 'NOT the one before'}.`, false],
+    [total, `First answer from ${v.to}. The model had been unloaded first, so nearly all of this time is loading its weights from disk: a cold start. The bar was 180 s. ${plural(v.lost.length, 'task was', 'tasks were')} left unserved.`, false],
+  ].map(([t, text, bad]) => `<li class="${bad ? 'bad' : ''}"><span class="t">+${fmtS(t)}</span><span>${esc(text)}</span></li>`).join('')}</ul><p class="sub2">${esc(`The service carried on. The quality did not. On ${v.to}, ${plural(v.tasksWorse.length, 'task', 'tasks')} of ${s.n} got worse and ${plural(v.contractsWorse.length, 'contract check', 'contract checks')} are broken (${counts(v.contractsWorse)}). It gets ${dest ? dest.correct : '?'} of ${s.n} right on the whole suite. Of the ${f.n} requests that need the desk's memory, ${f.carried} were answered right there, with the state carried.`)}</p><p class="sub2">${esc(`The sealed claim asks for the move inside the time and for nothing left unserved, and it passed. It does not ask for the local model to be good, and this one is not good enough to hold this desk alone. That is what the report is for: it says so before the day. A department would size its local model in the pilot with this same suite, and keep a person on every case the report names until it is big enough.`)}</p>`;
+
+  const steps = s.k4.steps, row = (x) => `<tr><td class="n">${esc(x.down.join(', '))}</td><td class="n">${esc(x.to || 'nothing left')}</td><td class="n">${esc(x.toPrivate || (x.to ? 'held' : 'nothing left'))}</td><td class="n">${x.to ? x.tasksWorse : '—'}</td><td class="n">${x.to ? x.contractsWorse : '—'}</td><td class="n ${x.lost ? 'badc' : 'good'}">${x.lost}</td></tr>`;
+  $('cascadeTable').innerHTML = `<table class="m"><thead><tr><th>gone</th><th>public work to</th><th>private work to</th><th>tasks worse</th><th>contracts broken</th><th>unserved</th></tr></thead><tbody>${steps.map(row).join('')}</tbody></table><p class="mono">Private work never goes to a cloud provider: in this cascade ${s.k4.privLeaks} private tasks were sent outside; a plain fallback sent ${s.k4.plainLeaks}. When no local provider is left, the work is held and reported, not answered elsewhere.</p>`;
+
+  const m = s.k3.models, right = (a) => { const x = m.find((y) => y.alias === a); return x ? `${x.alias} ${x.correct}/${s.n}` : ''; };
+  $('wpFindings').innerHTML = `<ul class="steps">${[
+    li('The bundle holds.', esc(`${s.k1.edits.tested} single-field edits, in three ways of cheating, were all refused by the named check. With no anchor held outside the file, ${s.k1.edits.resignedWithoutAnchor} re-signed edits would have been accepted: the anchor is the point. Four bundles signed correctly by their owner but contradicting themselves were refused.`)),
+    li('The contracts are checked by one program.', esc(`Six rules, as data, ruled on ${s.k2.sources} sources of replies. Deliberately broken replies were caught exactly: ${sum(Object.values(s.k2.planted), (x) => x.found)} of ${sum(Object.values(s.k2.planted), (x) => x.expected)} planted breaches, none extra, and none raised on correct replies.`)),
+    li('The models are not alike.', esc(`The same suite, one hash: ${m.map((x) => right(x.alias)).join(', ')}. The three cloud models score close to each other on these easy tasks; the two local ones do not. The incumbent was run again ${(s.k3.gapMs / 3600000).toFixed(1)} hours later and drifted on ${s.k3.drifted.length} tasks: a fact about one model over one afternoon, not about next month.`)),
+    li('The destination decides how bad the day is.', esc(`With ${A} gone, tasks that got worse: ${steps.filter((x) => x.to).map((x) => `${x.tasksWorse} on ${x.to}`).join(', then ')} as more providers vanish. The failover is the easy part; what a replacement can be trusted with is the finding.`)),
+    li('Continuity of service is not continuity of quality, and the report says which.', esc(`${plural(d.length, 'drill', 'drills')} kept the state; ${n} in-flight requests that need it: ${carried} right carried, ${plain} right by a plain fallback. With every cloud provider gone the work moved to a local model in ${fmtS(total)} with nothing unserved, and ${v.tasksWorse.length} of ${s.n} tasks were worse for it.`)),
+  ].join('')}</ul>`;
+}
+
+function renderSpec() {
+  if (!S.opened || !S.opened.ok) { $('specExample').innerHTML = SEALING; return; }
+  const b = S.opened.bundle;
+  $('specExample').innerHTML = `<pre class="mono">${esc(JSON.stringify({ task: b.tasks[0], contract: b.contracts[1] }, null, 1))}</pre>`;
+}
+// ── what a bad day costs, in the buyer's own numbers (src/exposure.mjs, gated) ────────────────────────────────────
+function renderExposure() {
+  const s = summary();
+  $('expDestBox').innerHTML = s ? `<select id="expDest" aria-label="The replacement">${s.k4.steps.filter((x) => x.to).map((x, i) => `<option value="${i}">${esc(x.down.join(' + '))} gone, work to ${esc(x.to)} (${x.tasksWorse} of ${s.n} tasks worse)</option>`).join('')}</select>` : 'There is no recorded run yet.';
+}
+function runExposure() {
+  const s = summary(), pick = document.getElementById('expDest');
+  if (!s || !pick) { $('expOut').textContent = 'There is no recorded run yet.'; return; }
+  const st = s.k4.steps.filter((x) => x.to)[Number(pick.value)], i = { perDay: Number($('expPerDay').value), days: Number($('expDays').value), cost: Number($('expCost').value) };
+  const r = EXPOSURE.exposure(i, { worse: st.tasksWorse, of: s.n });
+  const dr = s.k4.drills, damage = sum(dr, (x) => x.controls.plainTasksWorse.length + x.controls.plainContractsWorse.length), seen = sum(dr, (x) => x.controls.plainSeen);
+  $('expOut').innerHTML = r ? `About <b>${r.tasks.toLocaleString('en-GB')}</b> tasks come out worse: ${i.perDay.toLocaleString('en-GB')} a day, for ${i.days.toLocaleString('en-GB')} days, ${(r.share * 100).toFixed(0)}% of them worse on ${esc(st.to)}. At ${i.cost.toLocaleString('en-GB')} each that is <b>${r.cost.toLocaleString('en-GB')}</b>, in whatever unit you entered. The drill's report names which tasks, so you can cover them before the day. In the four recorded drills a plain fallback did ${damage} damage and its own check saw ${seen} of it.` : 'Enter whole numbers, zero or more: up to 10,000,000 tasks a day, 3,650 days, and a cost of up to 1,000,000,000 each.';
 }
 
 // ── the blueprint ─────────────────────────────────────────────────────────────────────────────────────────────────
@@ -173,6 +233,7 @@ const ready = (async () => {
   $('replyPick').addEventListener('change', pickReply);
   $('runDrill').addEventListener('click', runDrill);
   $('judgeAgain').addEventListener('click', judgeAgain);
+  $('expRun').addEventListener('click', runExposure);
   S.crystal = CRYSTAL.mount($('crystal'), { energy: 0.9 });
   if (S.crystal) { render(); S.crystal.onHover((i) => { const v = S.verdicts[i]; if (v) $('facet').innerHTML = `<b>${v.id} ${esc(v.name)}</b> · ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL, kept' : 'sealing now'} · ${esc(headline(v))}`; }); HOUSE.bindScroll(S.crystal, 0.9); }
   HOUSE.reveal(document); HOUSE.light(document);

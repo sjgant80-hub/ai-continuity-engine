@@ -18,6 +18,7 @@ export const GATED = [
   ['src/failover.mjs', ['test/failover.test.mjs']],
   ['src/run.mjs', ['test/run.test.mjs']],
   ['src/claims.mjs', ['test/claims.test.mjs']],
+  ['src/exposure.mjs', ['test/exposure.test.mjs']],
   ['genome/cell.mjs', ['test/page.test.mjs']],
 ];
 export const NOTHING_TO_MUTATE = {

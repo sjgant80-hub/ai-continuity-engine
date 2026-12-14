@@ -1,7 +1,7 @@
 {
  "witness": "v0.7",
- "total": 427,
- "killed": 427,
+ "total": 441,
+ "killed": 441,
  "clean": true,
  "files": {
   "src/hash.mjs": {
@@ -79,6 +79,12 @@
   "genome/cell.mjs": {
    "total": 3,
    "killed": 3,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/exposure.mjs": {
+   "total": 14,
+   "killed": 14,
    "ignored": 0,
    "clean": true
   }
