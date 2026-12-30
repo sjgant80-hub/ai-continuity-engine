@@ -48,7 +48,7 @@ function render() {
   $('claimStack').innerHTML = rows.join('');
   $('pendingNote').innerHTML = !S.run ? SEALING : S.verdicts.some((v) => v.pass === null) ? 'Claims marked sealing now wait for the local stage. A local model may not run on this machine between 23:00 and 08:00 UTC, so it runs after 08:00 UTC.' : allPassed() ? `All four passed on the bars written first. A pass does not make the local model good: with every cloud provider gone, ${summary().k4.sovereign.tasksWorse.length} of ${summary().n} tasks got worse.` : 'All four claims have been ruled on; the failed ones are kept in red.';
   const n = (p) => S.verdicts.filter((v) => v.pass === p).length;
-  $('facet').innerHTML = S.run ? `${n(true)} claims passed · ${n(false)} failed and kept · ${n(null)} waiting · hover or touch the crystal to read a claim` : 'Sealing now · the gold faces are its claims';
+  $('facet').innerHTML = S.run ? 'Each lit face is a tested claim · point at one' : 'Sealing now · the gold faces are its claims';
   if (S.crystal) S.crystal.setFaces(Array.from({ length: 32 }, (_, i) => (S.verdicts[i] ? (S.verdicts[i].pass === true ? 1 : S.verdicts[i].pass === false ? 3 : 2) : 0)));
   renderTrace(); renderFailover(); renderTables(); renderBlueprint(); renderBoxes(); renderDepartment(); renderTune(); renderExposure(); renderSpec();
 }
