@@ -332,6 +332,7 @@ REASON: write your own</textarea></div>
       <div class="cut" id="drillOut" aria-live="polite">Tick the providers that vanish, then press the button.</div>
       <p class="out" id="judgeOut" aria-live="polite">The second button rules on the recorded run again, here, with the gated claims code.</p></div>
 
+    <div class="row reveal" style="justify-content:center;margin-top:18px"><button id="saveResult" class="btn primary" type="button">Save the result</button></div>
     <details class="honest reveal"><summary>What this does — and doesn't — claim</summary><div class="in">
       <p><b>The failure is simulated.</b> No provider was switched off. The engine was handed the answer a caller would see, and reacted. The destination's replies, the timings, the restore and every check are real.</p>
       <p><b>The tasks are made up and small.</b> Twenty-four tasks of an invented refunds desk. Strong models score alike on them; the gap shows when the destination is weaker.</p>
@@ -3218,6 +3219,7 @@ const ready = (async () => {
   await openBundle();
   render();
   pickReply();
+  $('saveResult').addEventListener('click', saveResult);
   $('editNaive').addEventListener('click', () => tamper('naive'));
   $('editRehash').addEventListener('click', () => tamper('rehash'));
   $('editResign').addEventListener('click', () => tamper('resign'));
@@ -3235,6 +3237,19 @@ const ready = (async () => {
   focusScrollers(); document.addEventListener('toggle', focusScrollers, true); if (typeof addEventListener === 'function') addEventListener('resize', focusScrollers);
 })();
 window.__build = { ready, S, render, tamper, ruleOnReply, runDrill, judgeAgain };
+
+// save what is on the glass, as it stands: every answer, and what the visitor typed
+function saveResult() {
+  const lines = [document.title, location.href.split('#')[0], new Date().toISOString(), ''];
+  for (const g of document.querySelectorAll('.glass')) {
+    lines.push(g.innerText.trim());
+    for (const el of g.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=password]),select,textarea')) if (el.value) lines.push((el.getAttribute('aria-label') || (el.labels && el.labels[0] && el.labels[0].innerText.split('\n')[0].trim()) || el.id) + ': ' + el.value);
+    lines.push('', '---', '');
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/plain' }));
+  a.download = 'ai-continuity-engine-result.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
 </script>
 </body>
 </html>
